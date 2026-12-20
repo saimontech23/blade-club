@@ -1,2537 +1,2549 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#09090B">
-<meta name="description" content="BLADE // BARBER CLUB — премиальный мужской барбершоп в Москве.">
-<title>BLADE // BARBER CLUB — Москва</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-
-<style>
-:root {
-  --bg: #09090B;
-  --surface: #131316;
-  --surface2: #19191D;
-  --bronze: #D97706;
-  --bronze-light: #F59E0B;
-  --glow: rgba(217,119,6,.22);
-  --white: #FAFAFA;
-  --muted: #89898F;
-  --line: rgba(255,255,255,.08);
-  --mono: 'JetBrains Mono', monospace;
-  --heading: 'Unbounded', sans-serif;
-  --body: 'Inter', sans-serif;
-  --container: 1240px;
-  --ease: cubic-bezier(.22,1,.36,1);
-}
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 110px;
-}
-
-body {
-  background: var(--bg);
-  color: var(--white);
-  font-family: var(--body);
-  overflow-x: hidden;
-  -webkit-font-smoothing: antialiased;
-}
-
-button,input,select {
-  font-family: var(--body);
-}
-
-button {
-  color: inherit;
-  border: none;
-  cursor: pointer;
-}
-
-a {
-  text-decoration: none;
-  color: inherit;
-}
-
-img {
-  display: block;
-  width: 100%;
-  object-fit: cover;
-}
-
-::selection {
-  background: var(--bronze);
-  color: white;
-}
-
-.container {
-  width: min(var(--container),calc(100% - 48px));
-  margin-inline: auto;
-}
-
-.mono {
-  font-family: var(--mono);
-}
-
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font: 500 10px var(--mono);
-  letter-spacing: .12em;
-  color: var(--bronze-light);
-  text-transform: uppercase;
-}
-
-.eyebrow::before {
-  content: "";
-  width: 22px;
-  height: 1px;
-  background: var(--bronze);
-}
-
-.section {
-  padding: 125px 0;
-}
-
-.section-heading {
-  font: 900 clamp(34px,5vw,64px)/1.08 var(--heading);
-  letter-spacing: -.055em;
-  text-transform: uppercase;
-  max-width: 850px;
-  margin-top: 22px;
-}
-
-.section-heading span {
-  color: var(--bronze);
-}
-
-.section-description {
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.8;
-  max-width: 490px;
-  margin-top: 20px;
-}
-
-/* NAVIGATION */
-
-.nav-wrap {
-  position: sticky;
-  top: 16px;
-  z-index: 100;
-  padding: 0 20px;
-  margin-top: 16px;
-}
-
-.navbar {
-  max-width: var(--container);
-  height: 76px;
-  padding: 0 25px;
-  margin: auto;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: rgba(9,9,11,.83);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
-}
-
-.logo {
-  font: 900 18px var(--heading);
-  letter-spacing: -.07em;
-  white-space: nowrap;
-}
-
-.logo span {
-  color: var(--bronze);
-}
-
-.nav-links {
-  display: flex;
-  gap: 30px;
-  align-items: center;
-}
-
-.nav-links a {
-  font-size: 11px;
-  font-weight: 500;
-  color: #B5B5B9;
-  transition: color .35s var(--ease);
-}
-
-.nav-links a:hover {
-  color: var(--bronze-light);
-}
-
-.btn {
-  position: relative;
-  z-index: 20;
-  cursor: pointer;
-  min-height: 52px;
-  padding: 0 25px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 700;
-  transition: all .35s var(--ease);
-  will-change: transform;
-}
-
-.btn-primary {
-  background: var(--bronze);
-  color: white;
-  box-shadow: 0 8px 30px rgba(217,119,6,.12);
-}
-
-.btn-primary:hover {
-  background: var(--bronze-light);
-  box-shadow: 0 8px 35px var(--glow);
-}
-
-.btn-outline {
-  background: transparent;
-  border: 1px solid var(--line);
-  color: white;
-}
-
-.btn-outline:hover {
-  border-color: var(--bronze);
-  color: var(--bronze-light);
-}
-
-.nav-cta {
-  min-height: 43px;
-  padding: 0 20px;
-  font-size: 10px;
-}
-
-.menu-toggle {
-  display: none;
-  background: transparent;
-  font-size: 24px;
-  transition: all .35s var(--ease);
-}
-
-/* HERO */
-
-.hero {
-  padding: 76px 0 100px;
-}
-
-.hero-grid {
-  display: grid;
-  grid-template-columns: 1.05fr .95fr;
-  align-items: center;
-  gap: 45px;
-}
-
-.hero-title {
-  font: 900 clamp(43px,6.2vw,80px)/1.12 var(--heading);
-  letter-spacing: -.065em;
-  text-transform: uppercase;
-  margin: 30px 0 25px;
-}
-
-.hero-title span {
-  color: var(--bronze);
-  display: block;
-}
-
-.hero-copy {
-  max-width: 470px;
-  color: #A2A2A8;
-  font-size: 13px;
-  line-height: 1.95;
-}
-
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 32px;
-}
-
-.hero-metrics {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 20px;
-  margin-top: 66px;
-  padding-top: 28px;
-  border-top: 1px solid var(--line);
-}
-
-.metric-number {
-  font: 800 29px var(--heading);
-  letter-spacing: -.06em;
-}
-
-.metric-number span {
-  color: var(--bronze);
-}
-
-.metric-label {
-  color: var(--muted);
-  font-size: 10px;
-  line-height: 1.7;
-  margin-top: 9px;
-}
-
-.hero-visual {
-  position: relative;
-  height: 620px;
-  border-radius: 28px;
-  overflow: hidden;
-  background: #191919;
-  isolation: isolate;
-}
-
-.hero-image {
-  position: absolute;
-  inset: -8%;
-  height: 116%;
-  will-change: transform,clip-path;
-  transform: scale(1.12);
-  clip-path: inset(0 0 100% 0);
-}
-
-.hero-image img {
-  height: 100%;
-  object-position: center;
-}
-
-.hero-visual::after {
-  content: "";
-  position: absolute;
-  inset: 30% 0 0;
-  background: linear-gradient(transparent,rgba(0,0,0,.65));
-  pointer-events: none;
-}
-
-.floating-card {
-  position: absolute;
-  z-index: 3;
-  right: 20px;
-  bottom: 25px;
-  max-width: 270px;
-  padding: 21px;
-  border: 1px solid rgba(255,255,255,.17);
-  border-radius: 17px;
-  background: rgba(25,25,27,.73);
-  backdrop-filter: blur(20px);
-}
-
-.floating-card small {
-  color: var(--bronze-light);
-  font: 10px var(--mono);
-}
-
-.floating-card strong {
-  display: block;
-  font-size: 14px;
-  margin-top: 11px;
-  line-height: 1.7;
-}
-
-.floating-card p {
-  font-size: 10px;
-  color: #AAA;
-  margin-top: 5px;
-}
-
-/* MARQUEE */
-
-.marquee {
-  overflow: hidden;
-  background: var(--bronze);
-  padding: 21px 0;
-  transform: rotate(-1deg) scale(1.02);
-  margin: 30px 0;
-}
-
-.marquee-track {
-  display: flex;
-  width: max-content;
-  animation: marquee 32s linear infinite;
-  will-change: transform;
-}
-
-.marquee-item {
-  font: 800 15px var(--heading);
-  white-space: nowrap;
-  padding: 0 27px;
-  color: #09090B;
-}
-
-.marquee-item span {
-  padding-left: 35px;
-  opacity: .55;
-}
-
-@keyframes marquee {
-  to { transform: translate3d(-50%,0,0); }
-}
-
-/* SPOTLIGHT */
-
-.spotlight {
-  position: relative;
-  overflow: hidden;
-  background: radial-gradient(
-    350px circle at var(--mouse-x,50%) var(--mouse-y,50%),
-    rgba(217,119,6,.12),
-    transparent 70%
-  ),var(--surface);
-  border: 1px solid var(--line);
-  transition: all .35s var(--ease);
-  transform-style: preserve-3d;
-  will-change: transform;
-}
-
-.spotlight:hover {
-  border-color: rgba(217,119,6,.35);
-}
-
-/* SERVICES */
-
-.services-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: end;
-  gap: 25px;
-  margin-bottom: 48px;
-}
-
-.filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.filter-btn {
-  padding: 12px 17px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 99px;
-  font-size: 10px;
-  color: #AAA;
-  transition: all .35s var(--ease);
-  position: relative;
-  z-index: 20;
-}
-
-.filter-btn.active,
-.filter-btn:hover {
-  background: var(--bronze);
-  color: white;
-  border-color: var(--bronze);
-}
-
-.service-list {
-  border-top: 1px solid var(--line);
-}
-
-.service-row {
-  display: grid;
-  grid-template-columns: 60px 1fr auto 150px;
-  align-items: center;
-  gap: 20px;
-  padding: 28px 20px;
-  border-bottom: 1px solid var(--line);
-  transition: all .35s var(--ease);
-  will-change: transform;
-}
-
-.service-row:hover {
-  background: var(--surface);
-  padding-left: 28px;
-}
-
-.service-index {
-  color: var(--bronze);
-  font: 11px var(--mono);
-}
-
-.service-name {
-  font: 700 16px var(--heading);
-  letter-spacing: -.04em;
-}
-
-.service-detail {
-  font-size: 11px;
-  color: var(--muted);
-  margin-top: 9px;
-  line-height: 1.6;
-}
-
-.service-price {
-  font: 700 17px var(--mono);
-  white-space: nowrap;
-}
-
-.service-action {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 12px;
-}
-
-.service-time {
-  font: 10px var(--mono);
-  color: var(--muted);
-  white-space: nowrap;
-}
-
-.add-service {
-  padding: 12px 15px;
-  border: 1px solid var(--line);
-  border-radius: 99px;
-  background: transparent;
-  font-size: 10px;
-  color: var(--white);
-  white-space: nowrap;
-  transition: all .35s var(--ease);
-  position: relative;
-  z-index: 20;
-}
-
-.add-service:hover,
-.add-service.selected {
-  background: var(--bronze);
-  border-color: var(--bronze);
-}
-
-.service-row.hidden {
-  display: none;
-}
-
-/* BARBERS */
-
-.barbers-grid {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 20px;
-  margin-top: 55px;
-}
-
-.barber-card {
-  border-radius: 22px;
-  padding: 10px;
-  transition: all .35s var(--ease);
-}
-
-.barber-image {
-  height: 330px;
-  border-radius: 16px;
-  overflow: hidden;
-}
-
-.barber-image img {
-  height: 100%;
-  transition: transform .7s var(--ease);
-}
-
-.barber-card:hover .barber-image img {
-  transform: scale(1.06);
-}
-
-.barber-info {
-  padding: 23px 13px 15px;
-}
-
-.barber-name {
-  font: 800 19px var(--heading);
-  letter-spacing: -.05em;
-}
-
-.barber-specialty {
-  color: var(--muted);
-  font-size: 11px;
-  margin-top: 12px;
-  line-height: 1.7;
-}
-
-.barber-bottom {
-  margin-top: 23px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-}
-
-.barber-experience {
-  color: var(--bronze-light);
-  font: 10px var(--mono);
-}
-
-.barber-select {
-  background: transparent;
-  color: white;
-  font-size: 10px;
-  border-bottom: 1px solid var(--bronze);
-  padding: 7px 0;
-  position: relative;
-  z-index: 20;
-  transition: all .35s var(--ease);
-}
-
-.barber-select:hover {
-  color: var(--bronze-light);
-  padding-right: 5px;
-}
-
-.barber-card.selected {
-  border-color: var(--bronze);
-  background-color: #1D1914;
-}
-
-/* BOOKING */
-
-.booking-section {
-  background: linear-gradient(180deg,transparent,rgba(217,119,6,.035),transparent);
-}
-
-.booking-layout {
-  display: grid;
-  grid-template-columns: 1fr .85fr;
-  gap: 25px;
-  margin-top: 55px;
-  align-items: start;
-}
-
-.booking-panel,
-.booking-summary {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 24px;
-  padding: 30px;
-}
-
-.form-section {
-  padding-bottom: 27px;
-  margin-bottom: 27px;
-  border-bottom: 1px solid var(--line);
-}
-
-.form-section:last-child {
-  border: none;
-  margin: 0;
-  padding: 0;
-}
-
-.form-label {
-  font: 700 12px var(--heading);
-  margin-bottom: 19px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.form-label span {
-  color: var(--bronze);
-  font: 11px var(--mono);
-}
-
-.booking-services {
-  display: grid;
-  gap: 10px;
-}
-
-.booking-option {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 14px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  cursor: pointer;
-  transition: all .35s var(--ease);
-  position: relative;
-}
-
-.booking-option:hover,
-.booking-option:has(input:checked) {
-  border-color: var(--bronze);
-  background: rgba(217,119,6,.07);
-  transform: translateX(3px);
-}
-
-.booking-option input {
-  accent-color: var(--bronze);
-  width: 16px;
-  height: 16px;
-  flex-shrink: 0;
-  cursor: pointer;
-  transition: all .35s var(--ease);
-}
-
-.option-text {
-  flex: 1;
-  font-size: 11px;
-  line-height: 1.5;
-}
-
-.option-price {
-  font: 11px var(--mono);
-  white-space: nowrap;
-}
-
-.first-visit {
-  display: flex;
-  align-items: center;
-  gap: 13px;
-  font-size: 11px;
-  color: #CCC;
-  cursor: pointer;
-  transition: all .35s var(--ease);
-}
-
-.first-visit input {
-  accent-color: var(--bronze);
-  width: 17px;
-  height: 17px;
-  cursor: pointer;
-  transition: all .35s var(--ease);
-}
-
-.select-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-
-.field {
-  display: flex;
-  flex-direction: column;
-  gap: 9px;
-}
-
-.field label {
-  font-size: 10px;
-  color: var(--muted);
-}
-
-.field input,
-.field select {
-  width: 100%;
-  height: 49px;
-  background: #09090B;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  color: white;
-  padding: 0 13px;
-  font-size: 11px;
-  outline: none;
-  color-scheme: dark;
-  transition: all .35s var(--ease);
-}
-
-.field input:focus,
-.field select:focus {
-  border-color: var(--bronze);
-  box-shadow: 0 0 0 3px rgba(217,119,6,.08);
-}
-
-.slots {
-  display: grid;
-  grid-template-columns: repeat(5,1fr);
-  gap: 8px;
-}
-
-.slot {
-  height: 42px;
-  background: #09090B;
-  border: 1px solid var(--line);
-  border-radius: 9px;
-  color: #BBB;
-  font: 10px var(--mono);
-  transition: all .35s var(--ease);
-  position: relative;
-  z-index: 20;
-}
-
-.slot:hover,
-.slot.active {
-  border-color: var(--bronze);
-  background: var(--bronze);
-  color: white;
-  transform: translateY(-2px);
-  box-shadow: 0 5px 16px rgba(217,119,6,.18);
-}
-
-.booking-summary {
-  position: sticky;
-  top: 110px;
-}
-
-.summary-title {
-  font: 800 19px var(--heading);
-  letter-spacing: -.05em;
-}
-
-.summary-subtitle {
-  color: var(--muted);
-  font-size: 11px;
-  margin-top: 10px;
-  line-height: 1.7;
-}
-
-.summary-line {
-  display: flex;
-  justify-content: space-between;
-  gap: 15px;
-  font-size: 11px;
-  margin-top: 19px;
-  color: #B7B7BD;
-}
-
-.summary-line strong {
-  font-family: var(--mono);
-  color: white;
-  text-align: right;
-}
-
-.summary-total {
-  border-top: 1px solid var(--line);
-  margin-top: 25px;
-  padding-top: 23px;
-  display: flex;
-  justify-content: space-between;
-  align-items: end;
-}
-
-.summary-total small {
-  font-size: 10px;
-  color: var(--muted);
-}
-
-.summary-total strong {
-  font: 800 30px var(--heading);
-  color: var(--bronze-light);
-  letter-spacing: -.06em;
-  display: inline-block;
-  font-variant-numeric: tabular-nums;
-  will-change: contents;
-}
-
-.discount-note {
-  font-size: 10px;
-  color: #69BD87;
-  margin-top: 13px;
-}
-
-.booking-submit {
-  width: 100%;
-  margin-top: 27px;
-}
-
-.booking-privacy {
-  text-align: center;
-  font-size: 9px;
-  color: var(--muted);
-  line-height: 1.7;
-  margin-top: 15px;
-}
-
-.form-message {
-  display: none;
-  padding: 14px;
-  border-radius: 10px;
-  font-size: 11px;
-  line-height: 1.6;
-  margin-top: 15px;
-}
-
-.form-message.success {
-  display: block;
-  color: #91D7A7;
-  background: rgba(80,180,110,.1);
-}
-
-.form-message.error {
-  display: block;
-  color: #FF9B9B;
-  background: rgba(220,70,70,.1);
-}
-
-/* ATMOSPHERE */
-
-.atmosphere-grid {
-  display: grid;
-  grid-template-columns: 1.3fr .7fr;
-  grid-template-rows: 250px 250px;
-  gap: 15px;
-  margin-top: 55px;
-}
-
-.atmosphere-image {
-  overflow: hidden;
-  border-radius: 18px;
-  position: relative;
-}
-
-.atmosphere-image:first-child {
-  grid-row: span 2;
-}
-
-.atmosphere-image img {
-  height: 100%;
-  transition: transform .7s var(--ease);
-}
-
-.atmosphere-image:hover img {
-  transform: scale(1.05);
-}
-
-.atmosphere-image::after {
-  content: "";
-  position: absolute;
-  inset: 40% 0 0;
-  background: linear-gradient(transparent,rgba(0,0,0,.55));
-  pointer-events: none;
-}
-
-/* FOOTER */
-
-.footer {
-  padding: 75px 0 30px;
-  border-top: 1px solid var(--line);
-}
-
-.footer-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: start;
-  gap: 30px;
-  padding-bottom: 65px;
-}
-
-.footer-logo {
-  font: 900 clamp(27px,4vw,47px) var(--heading);
-  letter-spacing: -.07em;
-}
-
-.footer-logo span {
-  color: var(--bronze);
-}
-
-.footer-copy {
-  color: var(--muted);
-  font-size: 11px;
-  margin-top: 15px;
-  line-height: 1.8;
-}
-
-.footer-links {
-  display: flex;
-  gap: 25px;
-  flex-wrap: wrap;
-}
-
-.footer-links a {
-  font-size: 11px;
-  color: #AAA;
-  transition: all .35s var(--ease);
-}
-
-.footer-links a:hover {
-  color: var(--bronze);
-}
-
-.footer-bottom {
-  border-top: 1px solid var(--line);
-  padding-top: 23px;
-  display: flex;
-  justify-content: space-between;
-  color: var(--muted);
-  font: 9px var(--mono);
-}
-
-/* FLOATING ELEMENTS */
-
-.scroll-progress {
-  position: fixed;
-  z-index: 200;
-  top: 0;
-  left: 0;
-  width: 0;
-  height: 2px;
-  background: var(--bronze);
-  pointer-events: none;
-  will-change: width;
-}
-
-.cursor-dot {
-  position: fixed;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--bronze);
-  pointer-events: none;
-  z-index: 999;
-  transform: translate(-50%,-50%);
-  display: none;
-}
-
-.to-top {
-  position: fixed;
-  right: 25px;
-  bottom: 25px;
-  width: 46px;
-  height: 46px;
-  background: var(--bronze);
-  border-radius: 50%;
-  color: white;
-  font-size: 18px;
-  z-index: 80;
-  opacity: 0;
-  visibility: hidden;
-  transition: all .35s var(--ease);
-}
-
-.to-top.visible {
-  opacity: 1;
-  visibility: visible;
-}
-
-button:focus-visible,
-a:focus-visible,
-input:focus-visible,
-select:focus-visible {
-  outline: 2px solid var(--bronze-light);
-  outline-offset: 4px;
-}
-
-/* RESPONSIVE */
-
-@media (min-width: 900px) and (hover:hover) {
-  .cursor-dot {
-    display: block;
-  }
-}
-
-@media (max-width: 1000px) {
-  .hero-grid {
-    gap: 25px;
-  }
-
-  .hero-title {
-    font-size: clamp(40px,6vw,65px);
-  }
-
-  .hero-visual {
-    height: 530px;
-  }
-
-  .service-row {
-    grid-template-columns: 35px 1fr auto;
-  }
-
-  .service-action {
-    grid-column: 2 / -1;
-    justify-content: flex-start;
-  }
-}
-
-@media (max-width: 760px) {
-  .section {
-    padding: 85px 0;
-  }
-
-  .container {
-    width: calc(100% - 36px);
-  }
-
-  .navbar {
-    height: 65px;
-    padding: 0 19px;
-  }
-
-  .menu-toggle {
-    display: block;
-  }
-
-  .nav-cta {
-    display: none;
-  }
-
-  .nav-links {
-    position: absolute;
-    top: 75px;
-    left: 20px;
-    right: 20px;
-    padding: 20px;
-    border-radius: 18px;
-    background: rgba(19,19,22,.98);
-    border: 1px solid var(--line);
-    display: none;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0;
-  }
-
-  .nav-links.open {
-    display: flex;
-  }
-
-  .nav-links a {
-    padding: 15px 5px;
-    border-bottom: 1px solid var(--line);
-  }
-
-  .hero {
-    padding: 65px 0 75px;
-  }
-
-  .hero-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .hero-title {
-    font-size: clamp(40px,10vw,67px);
-  }
-
-  .hero-visual {
-    height: 490px;
-  }
-
-  .hero-metrics {
-    margin-top: 42px;
-  }
-
-  .services-top {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .barbers-grid {
-    grid-template-columns: repeat(2,1fr);
-  }
-
-  .barber-image {
-    height: 270px;
-  }
-
-  .booking-layout {
-    grid-template-columns: 1fr;
-  }
-
-  .booking-summary {
-    position: static;
-  }
-
-  .atmosphere-grid {
-    grid-template-rows: 300px 190px;
-  }
-}
-
-@media (max-width: 480px) {
-  .container {
-    width: calc(100% - 32px);
-  }
-
-  .nav-wrap {
-    padding: 0 10px;
-  }
-
-  .logo {
-    font-size: 15px;
-  }
-
-  .hero-title {
-    font-size: clamp(36px,10.2vw,46px);
-  }
-
-  .hero-visual {
-    height: 410px;
-    border-radius: 20px;
-  }
-
-  .floating-card {
-    right: 12px;
-    bottom: 12px;
-    max-width: 235px;
-    padding: 16px;
-  }
-
-  .hero-actions {
-    flex-direction: column;
-  }
-
-  .hero-actions .btn {
-    width: 100%;
-  }
-
-  .hero-metrics {
-    gap: 8px;
-  }
-
-  .metric-number {
-    font-size: 21px;
-  }
-
-  .metric-label {
-    font-size: 9px;
-  }
-
-  .section-heading {
-    font-size: 33px;
-  }
-
-  .filters {
-    gap: 7px;
-  }
-
-  .filter-btn {
-    font-size: 9px;
-    padding: 10px 12px;
-  }
-
-  .service-row {
-    grid-template-columns: 25px 1fr auto;
-    gap: 9px;
-    padding: 22px 8px;
-  }
-
-  .service-name {
-    font-size: 12px;
-    line-height: 1.5;
-  }
-
-  .service-price {
-    font-size: 12px;
-  }
-
-  .service-detail {
-    font-size: 10px;
-  }
-
-  .service-action {
-    gap: 9px;
-  }
-
-  .service-time {
-    font-size: 9px;
-  }
-
-  .add-service {
-    padding: 10px 12px;
-    font-size: 9px;
-  }
-
-  .barbers-grid {
-    grid-template-columns: 1fr;
-    gap: 15px;
-  }
-
-  .barber-image {
-    height: 330px;
-  }
-
-  .booking-panel,
-  .booking-summary {
-    padding: 20px 15px;
-  }
-
-  .select-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .slots {
-    grid-template-columns: repeat(3,1fr);
-  }
-
-  .option-text {
-    font-size: 10px;
-  }
-
-  .option-price {
-    font-size: 10px;
-  }
-
-  .atmosphere-grid {
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: 250px 160px;
-    gap: 9px;
-  }
-
-  .atmosphere-image:first-child {
-    grid-column: span 2;
-    grid-row: auto;
-  }
-
-  .footer-top {
-    flex-direction: column;
-  }
-
-  .footer-bottom {
-    gap: 15px;
-    flex-direction: column;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,*::before,*::after {
-    scroll-behavior: auto !important;
-    animation-duration: .01ms !important;
-    transition-duration: .01ms !important;
-  }
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#09090b">
+  <meta name="description" content="BLADE // BARBER CLUB — мужские стрижки, моделирование бороды и искусство барберинга.">
+  <title>BLADE // BARBER CLUB — Искусство точности</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&family=Unbounded:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #09090b;
+      --surface: #131316;
+      --surface-2: #1a1a1f;
+      --surface-3: #222228;
+      --bronze: #d97706;
+      --bronze-light: #f59e0b;
+      --bronze-soft: rgba(217, 119, 6, .13);
+      --white: #f5f5f4;
+      --muted: #929292;
+      --line: rgba(255,255,255,.09);
+      --font-heading: "Unbounded", sans-serif;
+      --font-body: "Inter", sans-serif;
+      --font-mono: "DM Mono", monospace;
+      --ease: cubic-bezier(.22, 1, .36, 1);
+      --container: 1240px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 100px;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: var(--font-body);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: .14;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select {
+      font: inherit;
+    }
+
+    button {
+      color: inherit;
+      cursor: pointer;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+    }
+
+    .container {
+      width: min(var(--container), calc(100% - 48px));
+      margin: 0 auto;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--bronze-light);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 24px;
+      height: 1px;
+      background: var(--bronze);
+    }
+
+    .section {
+      padding: 120px 0;
+    }
+
+    .section-heading {
+      margin-bottom: 48px;
+    }
+
+    .section-heading h2 {
+      margin-top: 18px;
+      font-family: var(--font-heading);
+      font-size: clamp(30px, 5vw, 58px);
+      line-height: 1.12;
+      letter-spacing: -.055em;
+      text-transform: uppercase;
+    }
+
+    .section-heading p {
+      max-width: 520px;
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .accent {
+      color: var(--bronze-light);
+    }
+
+    /* HEADER */
+
+    .header {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      z-index: 100;
+      width: min(var(--container), calc(100% - 32px));
+      transform: translateX(-50%);
+      padding: 13px 20px;
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 14px;
+      background: rgba(12,12,14,.76);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      transition: background .35s var(--ease), border-color .35s var(--ease);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .logo {
+      font-family: var(--font-heading);
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -.06em;
+      white-space: nowrap;
+    }
+
+    .logo span {
+      color: var(--bronze-light);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .nav a {
+      color: #b6b6b6;
+      font-size: 11px;
+      transition: color .35s var(--ease);
+    }
+
+    .nav a:hover {
+      color: var(--bronze-light);
+    }
+
+    .header-cta {
+      padding: 11px 16px;
+      border: 1px solid rgba(217,119,6,.45);
+      border-radius: 7px;
+      background: var(--bronze);
+      color: #111;
+      font-size: 11px;
+      font-weight: 800;
+      transition: all .35s var(--ease);
+    }
+
+    .header-cta:hover {
+      background: var(--bronze-light);
+      box-shadow: 0 8px 30px rgba(217,119,6,.2);
+    }
+
+    /* BUTTONS */
+
+    .btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      min-height: 54px;
+      padding: 0 24px;
+      overflow: hidden;
+      border: 1px solid transparent;
+      border-radius: 7px;
+      background: var(--bronze);
+      color: #111;
+      font-size: 12px;
+      font-weight: 800;
+      transition: all .35s var(--ease);
+      will-change: transform;
+    }
+
+    .btn:hover {
+      background: var(--bronze-light);
+      box-shadow: 0 12px 35px rgba(217,119,6,.2);
+    }
+
+    .btn:active {
+      transform: scale(.97);
+    }
+
+    .btn-outline {
+      border-color: rgba(255,255,255,.2);
+      background: transparent;
+      color: var(--white);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--bronze);
+      background: var(--bronze-soft);
+      color: var(--bronze-light);
+      box-shadow: none;
+    }
+
+    /* HERO */
+
+    .hero {
+      min-height: 760px;
+      padding: 170px 0 90px;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.03fr;
+      align-items: center;
+      gap: 65px;
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero h1 {
+      max-width: 700px;
+      margin-top: 24px;
+      font-family: var(--font-heading);
+      font-size: clamp(42px, 6.1vw, 78px);
+      font-weight: 700;
+      line-height: 1.06;
+      letter-spacing: -.075em;
+      text-transform: uppercase;
+    }
+
+    .hero h1 .outline {
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(245,245,244,.65);
+    }
+
+    .hero-description {
+      max-width: 440px;
+      margin-top: 25px;
+      color: #a3a3a3;
+      font-size: 14px;
+      line-height: 1.85;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 34px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 35px;
+      margin-top: 55px;
+      padding-top: 25px;
+      border-top: 1px solid var(--line);
+    }
+
+    .hero-meta strong {
+      display: block;
+      font-family: var(--font-heading);
+      font-size: 25px;
+      letter-spacing: -.06em;
+    }
+
+    .hero-meta span {
+      display: block;
+      margin-top: 8px;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .hero-visual {
+      position: relative;
+      perspective: 1100px;
+      transform-style: preserve-3d;
+    }
+
+    .hero-photo-wrap {
+      position: relative;
+      height: 550px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 10px;
+      background: #1b1713;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    .hero-photo {
+      height: 115%;
+      object-fit: cover;
+      object-position: center;
+      filter: saturate(.72) contrast(1.08);
+      transform: scale(1.04);
+      will-change: transform;
+    }
+
+    .hero-photo-wrap::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(180deg, transparent 48%, rgba(0,0,0,.62));
+    }
+
+    .hero-photo-caption {
+      position: absolute;
+      right: 22px;
+      bottom: 22px;
+      left: 22px;
+      z-index: 2;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      transform: translateZ(35px);
+    }
+
+    .hero-photo-caption strong {
+      font-family: var(--font-heading);
+      font-size: 14px;
+      letter-spacing: -.04em;
+    }
+
+    .hero-photo-caption span {
+      color: #d0d0d0;
+      font-family: var(--font-mono);
+      font-size: 10px;
+    }
+
+    .floating-card {
+      position: absolute;
+      right: -25px;
+      bottom: 85px;
+      z-index: 3;
+      width: 185px;
+      padding: 18px;
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: 9px;
+      background: rgba(20,20,22,.86);
+      backdrop-filter: blur(18px);
+      transform: translateZ(55px);
+    }
+
+    .floating-card .rating {
+      color: var(--bronze-light);
+      font-size: 13px;
+      letter-spacing: 3px;
+    }
+
+    .floating-card strong {
+      display: block;
+      margin-top: 9px;
+      font-family: var(--font-heading);
+      font-size: 22px;
+    }
+
+    .floating-card p {
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 10px;
+      line-height: 1.6;
+    }
+
+    /* MARQUEE */
+
+    .marquee {
+      overflow: hidden;
+      padding: 22px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: #101012;
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee 28s linear infinite;
+    }
+
+    .marquee-item {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      padding-right: 28px;
+      color: #d0d0d0;
+      font-family: var(--font-heading);
+      font-size: 12px;
+      letter-spacing: .12em;
+      white-space: nowrap;
+    }
+
+    .marquee-item span {
+      color: var(--bronze);
+      font-size: 20px;
+    }
+
+    @keyframes marquee {
+      to { transform: translateX(-50%); }
+    }
+
+    /* SERVICES */
+
+    .services {
+      padding-bottom: 100px;
+    }
+
+    .services-top {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 30px;
+    }
+
+    .services-top .section-heading {
+      margin-bottom: 0;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 34px 0 24px;
+    }
+
+    .filter-btn {
+      padding: 11px 15px;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      background: transparent;
+      color: #a8a8a8;
+      font-size: 10px;
+      transition: all .35s var(--ease);
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      border-color: var(--bronze);
+      background: var(--bronze-soft);
+      color: var(--bronze-light);
+    }
+
+    .service-list {
+      border-top: 1px solid var(--line);
+    }
+
+    .service-row {
+      position: relative;
+      display: grid;
+      grid-template-columns: 55px 1fr auto auto;
+      align-items: center;
+      gap: 25px;
+      min-height: 100px;
+      padding: 20px 10px;
+      border-bottom: 1px solid var(--line);
+      transition: background .35s var(--ease), padding .35s var(--ease);
+      cursor: default;
+    }
+
+    .service-row:hover {
+      padding-right: 20px;
+      padding-left: 20px;
+      background: rgba(255,255,255,.025);
+    }
+
+    .service-number {
+      color: #666;
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+
+    .service-info h3 {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .service-info p {
+      margin-top: 7px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .service-duration {
+      color: #888;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      white-space: nowrap;
+    }
+
+    .service-price {
+      min-width: 105px;
+      color: var(--bronze-light);
+      font-family: var(--font-heading);
+      font-size: 17px;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .service-add {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 35px;
+      height: 35px;
+      border: 1px solid rgba(217,119,6,.35);
+      border-radius: 50%;
+      background: transparent;
+      color: var(--bronze-light);
+      font-size: 20px;
+      transition: all .35s var(--ease);
+      cursor: pointer;
+    }
+
+    .service-add:hover {
+      background: var(--bronze);
+      color: #111;
+      transform: rotate(90deg);
+    }
+
+    /* SERVICE PREVIEW */
+
+    .service-preview {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 200;
+      width: 205px;
+      height: 145px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 9px;
+      background: rgba(20,20,22,.8);
+      box-shadow: 0 20px 65px rgba(0,0,0,.45);
+      pointer-events: none;
+      opacity: 0;
+      clip-path: inset(50% 50% 50% 50% round 9px);
+      transform: translate3d(-50%, -50%, 0);
+      will-change: transform, clip-path;
+      transition: opacity .25s ease;
+      backdrop-filter: blur(16px);
+    }
+
+    .service-preview.visible {
+      opacity: 1;
+    }
+
+    .service-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: saturate(.7);
+    }
+
+    .service-preview-label {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      padding: 9px 10px;
+      background: linear-gradient(transparent, rgba(0,0,0,.8));
+      color: white;
+      font-size: 9px;
+      letter-spacing: .04em;
+    }
+
+    /* BARBERS */
+
+    .barbers-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .barber-card {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+      transition: all .35s var(--ease);
+    }
+
+    .barber-card:hover {
+      border-color: rgba(217,119,6,.55);
+      transform: translateY(-7px);
+    }
+
+    .barber-image {
+      height: 340px;
+      overflow: hidden;
+      background: #222;
+    }
+
+    .barber-image img {
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(25%) saturate(.7);
+      transition: transform .7s var(--ease), filter .7s var(--ease);
+    }
+
+    .barber-card:hover .barber-image img {
+      transform: scale(1.06);
+      filter: grayscale(0%) saturate(.9);
+    }
+
+    .barber-content {
+      padding: 22px;
+    }
+
+    .barber-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .barber-content h3 {
+      font-family: var(--font-heading);
+      font-size: 16px;
+      letter-spacing: -.04em;
+    }
+
+    .barber-number {
+      color: var(--bronze-light);
+      font-family: var(--font-mono);
+      font-size: 10px;
+    }
+
+    .barber-content p {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.7;
+    }
+
+    .barber-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 22px;
+      padding-top: 17px;
+      border-top: 1px solid var(--line);
+    }
+
+    .barber-experience {
+      color: #aaa;
+      font-family: var(--font-mono);
+      font-size: 10px;
+    }
+
+    .barber-select {
+      padding: 9px 12px;
+      border: 1px solid rgba(217,119,6,.4);
+      border-radius: 5px;
+      background: transparent;
+      color: var(--bronze-light);
+      font-size: 10px;
+      transition: all .35s var(--ease);
+    }
+
+    .barber-select:hover {
+      background: var(--bronze);
+      color: #111;
+    }
+
+    /* BOOKING */
+
+    .booking {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 85% 20%, rgba(217,119,6,.1), transparent 35%),
+        #101012;
+    }
+
+    .booking-grid {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      align-items: start;
+      gap: 60px;
+    }
+
+    .booking-intro {
+      position: sticky;
+      top: 130px;
+    }
+
+    .booking-intro h2 {
+      margin-top: 20px;
+      font-family: var(--font-heading);
+      font-size: clamp(32px, 4vw, 52px);
+      line-height: 1.12;
+      letter-spacing: -.06em;
+      text-transform: uppercase;
+    }
+
+    .booking-intro p {
+      max-width: 360px;
+      margin-top: 20px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .booking-note {
+      display: flex;
+      gap: 12px;
+      margin-top: 35px;
+      padding: 17px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      color: #aaa;
+      font-size: 11px;
+      line-height: 1.6;
+    }
+
+    .booking-note span {
+      color: var(--bronze-light);
+    }
+
+    .booking-panel {
+      padding: 30px;
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 10px;
+      background: rgba(20,20,22,.9);
+    }
+
+    .booking-step {
+      padding-bottom: 27px;
+      margin-bottom: 27px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .step-heading {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 19px;
+    }
+
+    .step-index {
+      display: grid;
+      place-items: center;
+      width: 27px;
+      height: 27px;
+      border: 1px solid rgba(217,119,6,.5);
+      border-radius: 50%;
+      color: var(--bronze-light);
+      font-family: var(--font-mono);
+      font-size: 10px;
+    }
+
+    .step-heading h3 {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .booking-services {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    .booking-option {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      min-height: 76px;
+      padding: 13px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #17171a;
+      transition: all .35s var(--ease);
+      cursor: pointer;
+    }
+
+    .booking-option:hover {
+      border-color: rgba(217,119,6,.5);
+    }
+
+    .booking-option:has(input:checked) {
+      border-color: var(--bronze);
+      background: var(--bronze-soft);
+    }
+
+    .booking-option input {
+      width: 15px;
+      height: 15px;
+      margin-top: 2px;
+      accent-color: var(--bronze);
+      flex: 0 0 auto;
+    }
+
+    .option-text {
+      min-width: 0;
+    }
+
+    .option-text strong {
+      display: block;
+      font-size: 10px;
+      line-height: 1.5;
+    }
+
+    .option-text small {
+      display: block;
+      margin-top: 7px;
+      color: var(--bronze-light);
+      font-family: var(--font-mono);
+      font-size: 10px;
+    }
+
+    .discount-option {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 14px;
+      padding: 14px;
+      border: 1px dashed rgba(217,119,6,.35);
+      border-radius: 6px;
+      color: #d3d3d3;
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    .discount-option input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--bronze);
+    }
+
+    .discount-option strong {
+      color: var(--bronze-light);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .field label {
+      display: block;
+      margin-bottom: 9px;
+      color: #aaa;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .field select,
+    .field input {
+      width: 100%;
+      height: 47px;
+      padding: 0 13px;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      outline: none;
+      background: #17171a;
+      color: var(--white);
+      font-size: 11px;
+      transition: all .35s var(--ease);
+      color-scheme: dark;
+    }
+
+    .field select:focus,
+    .field input:focus {
+      border-color: var(--bronze);
+      box-shadow: 0 0 0 3px rgba(217,119,6,.08);
+    }
+
+    .slots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .slot-btn {
+      min-width: 76px;
+      padding: 12px 10px;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      background: #17171a;
+      color: #aaa;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      transition: all .35s var(--ease);
+    }
+
+    .slot-btn:hover,
+    .slot-btn.active {
+      border-color: var(--bronze);
+      background: var(--bronze-soft);
+      color: var(--bronze-light);
+    }
+
+    .booking-summary {
+      padding: 20px;
+      border: 1px solid rgba(217,119,6,.28);
+      border-radius: 7px;
+      background: rgba(217,119,6,.055);
+    }
+
+    .summary-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 13px;
+      color: #aaa;
+      font-size: 11px;
+    }
+
+    .summary-line:last-child {
+      margin-bottom: 0;
+    }
+
+    .summary-line strong {
+      color: var(--white);
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+
+    .summary-total {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-top: 18px;
+      padding-top: 17px;
+      border-top: 1px solid rgba(255,255,255,.1);
+    }
+
+    .summary-total span {
+      color: #aaa;
+      font-size: 11px;
+    }
+
+    .summary-total strong {
+      color: var(--bronze-light);
+      font-family: var(--font-heading);
+      font-size: 28px;
+      letter-spacing: -.06em;
+    }
+
+    .booking-submit {
+      width: 100%;
+      margin-top: 17px;
+    }
+
+    .form-message {
+      min-height: 18px;
+      margin-top: 12px;
+      color: var(--bronze-light);
+      font-size: 11px;
+      line-height: 1.6;
+    }
+
+    /* ATMOSPHERE */
+
+    .atmosphere-grid {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 18px;
+    }
+
+    .atmosphere-card {
+      position: relative;
+      min-height: 320px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #191919;
+    }
+
+    .atmosphere-card img {
+      position: absolute;
+      inset: 0;
+      height: 100%;
+      object-fit: cover;
+      filter: saturate(.55) brightness(.7);
+      transition: transform .8s var(--ease);
+    }
+
+    .atmosphere-card:hover img {
+      transform: scale(1.045);
+    }
+
+    .atmosphere-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, rgba(0,0,0,.8), transparent 70%);
+    }
+
+    .atmosphere-content {
+      position: absolute;
+      right: 25px;
+      bottom: 25px;
+      left: 25px;
+      z-index: 2;
+    }
+
+    .atmosphere-content span {
+      color: var(--bronze-light);
+      font-family: var(--font-mono);
+      font-size: 10px;
+    }
+
+    .atmosphere-content h3 {
+      margin-top: 9px;
+      font-family: var(--font-heading);
+      font-size: 20px;
+      text-transform: uppercase;
+    }
+
+    /* FOOTER */
+
+    .footer {
+      padding: 55px 0 25px;
+      border-top: 1px solid var(--line);
+      background: #070708;
+    }
+
+    .footer-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 35px;
+      padding-bottom: 45px;
+    }
+
+    .footer-brand .logo {
+      font-size: 23px;
+    }
+
+    .footer-brand p {
+      max-width: 290px;
+      margin-top: 15px;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.8;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 22px;
+      color: #aaa;
+      font-size: 11px;
+    }
+
+    .footer-links a:hover {
+      color: var(--bronze-light);
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      color: #666;
+      font-family: var(--font-mono);
+      font-size: 9px;
+    }
+
+    /* GLOBAL INTERACTION TRANSITIONS */
+
+    button,
+    .barber-card,
+    .booking-option,
+    .slot-btn,
+    .filter-btn,
+    .service-add,
+    input,
+    select {
+      transition:
+        all .35s cubic-bezier(.22, 1, .36, 1);
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    select:focus-visible {
+      outline: 2px solid var(--bronze-light);
+      outline-offset: 4px;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 980px) {
+      .hero-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 35px;
+      }
+
+      .hero-photo-wrap {
+        height: 470px;
+      }
+
+      .floating-card {
+        right: -10px;
+      }
+
+      .booking-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+      }
+
+      .booking-intro {
+        position: static;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .container {
+        width: min(100% - 32px, var(--container));
+      }
+
+      .section {
+        padding: 82px 0;
+      }
+
+      .header {
+        top: 8px;
+        padding: 12px 14px;
+      }
+
+      .nav {
+        display: none;
+      }
+
+      .logo {
+        font-size: 14px;
+      }
+
+      .header-cta {
+        padding: 10px 12px;
+        font-size: 10px;
+      }
+
+      .hero {
+        padding-top: 130px;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .hero h1 {
+        font-size: clamp(39px, 11vw, 66px);
+      }
+
+      .hero-photo-wrap {
+        height: 440px;
+      }
+
+      .floating-card {
+        right: 12px;
+        bottom: 24px;
+      }
+
+      .hero-meta {
+        gap: 25px;
+        margin-top: 38px;
+      }
+
+      .services-top {
+        display: block;
+      }
+
+      .service-row {
+        grid-template-columns: 30px 1fr auto;
+        gap: 12px;
+        padding: 18px 4px;
+      }
+
+      .service-duration {
+        display: none;
+      }
+
+      .service-price {
+        min-width: 83px;
+        font-size: 14px;
+      }
+
+      .service-add {
+        width: 30px;
+        height: 30px;
+        font-size: 17px;
+      }
+
+      .service-info h3 {
+        font-size: 12px;
+      }
+
+      .service-info p {
+        font-size: 10px;
+      }
+
+      .barbers-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .barber-image {
+        height: 260px;
+      }
+
+      .barber-content {
+        padding: 15px;
+      }
+
+      .barber-content h3 {
+        font-size: 13px;
+      }
+
+      .barber-footer {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .booking-panel {
+        padding: 20px 15px;
+      }
+
+      .booking-services {
+        grid-template-columns: 1fr;
+      }
+
+      .atmosphere-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .atmosphere-card {
+        min-height: 260px;
+      }
+
+      .footer-top {
+        flex-direction: column;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+      }
+
+      .service-preview {
+        display: none;
+      }
+    }
+
+    @media (max-width: 430px) {
+      .hero-actions .btn {
+        width: 100%;
+      }
+
+      .hero-photo-wrap {
+        height: 360px;
+      }
+
+      .barbers-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .barber-image {
+        height: 330px;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .filters {
+        gap: 6px;
+      }
+
+      .filter-btn {
+        padding: 9px 10px;
+        font-size: 9px;
+      }
+
+      .summary-total strong {
+        font-size: 23px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-<div class="scroll-progress" id="progress"></div>
-<div class="cursor-dot" id="cursor"></div>
-
-<header class="nav-wrap">
-  <nav class="navbar">
-    <a href="#home" class="logo">BLADE <span>//</span> CLUB</a>
-
-    <div class="nav-links" id="navLinks">
-      <a href="#services">Услуги</a>
-      <a href="#masters">Мастера</a>
-      <a href="#atmosphere">Атмосфера</a>
-      <a href="#booking">Запись</a>
-    </div>
-
-    <a href="#booking" class="btn btn-primary nav-cta magnetic">Записаться онлайн ↗</a>
-
-    <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню" aria-expanded="false">☰</button>
-  </nav>
-</header>
-
-<main>
-
-<section class="hero" id="home">
-  <div class="container hero-grid">
-
-    <div class="hero-content">
-      <div class="eyebrow">МОСКВА · СЕРВИС МУЖСКОГО УРОВНЯ</div>
-
-      <h1 class="hero-title">
-        ТОЧНАЯ<br>
-        ГЕОМЕТРИЯ<br>
-        <span>СТРИЖКИ</span>
-        И ХАРАКТЕР
-      </h1>
-
-      <p class="hero-copy">
-        Не просто стрижка. Персональная диагностика формы черепа,
-        направления роста волос и архитектуры лица.
-        Бесплатный эспрессо или виски на нашем баре.
-        Безупречная форма, которая держится до 21 дня.
-      </p>
-
-      <div class="hero-actions">
-        <a href="#booking" class="btn btn-primary magnetic">Забронировать визит <span>→</span></a>
-        <a href="#services" class="btn btn-outline magnetic">Рассчитать стоимость</a>
-      </div>
-
-      <div class="hero-metrics">
-        <div>
-          <div class="metric-number">4.9 <span>★</span></div>
-          <div class="metric-label">Рейтинг на картах</div>
-        </div>
-        <div>
-          <div class="metric-number">6<span>+</span></div>
-          <div class="metric-label">Лет опыта топ-барберов</div>
-        </div>
-        <div>
-          <div class="metric-number">−20<span>%</span></div>
-          <div class="metric-label">На первый визит</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="hero-visual">
-      <div class="hero-image" id="heroImage">
-        <img
-          src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=1200&q=85"
-          alt="Интерьер премиального барбершопа BLADE"
-          fetchpriority="high"
-        >
-      </div>
-
-      <div class="floating-card">
-        <small>● ДОСТУПНАЯ ЗАПИСЬ</small>
-        <strong>Ближайшее окно: Сегодня 19:30</strong>
-        <p>Топ-барбер Артём · Москва</p>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<div class="marquee" aria-label="Наши услуги">
-  <div class="marquee-track">
-    <div class="marquee-item">МУЖСКАЯ СТРИЖКА <span>✳</span> КОРОЛЕВСКОЕ БРИТЬЁ <span>✳</span> МОДЕЛИРОВАНИЕ БОРОДЫ <span>✳</span> КАМУФЛЯЖ СЕДИНЫ <span>✳</span> ЧЁРНАЯ МАСКА <span>✳</span> БАР И АТМОСФЕРА <span>✳</span></div>
-    <div class="marquee-item" aria-hidden="true">МУЖСКАЯ СТРИЖКА <span>✳</span> КОРОЛЕВСКОЕ БРИТЬЁ <span>✳</span> МОДЕЛИРОВАНИЕ БОРОДЫ <span>✳</span> КАМУФЛЯЖ СЕДИНЫ <span>✳</span> ЧЁРНАЯ МАСКА <span>✳</span> БАР И АТМОСФЕРА <span>✳</span></div>
-  </div>
-</div>
-
-<section class="section" id="services">
-  <div class="container">
-
-    <div class="services-top">
-      <div>
-        <div class="eyebrow">01 / ПРАЙС-ЛИСТ</div>
-        <h2 class="section-heading">СЕРВИС<br><span>БЕЗ КОМПРОМИССОВ</span></h2>
-        <p class="section-description">Каждая деталь имеет значение. Выбери услугу, а мы позаботимся об остальном.</p>
-      </div>
-
-      <div class="filters" id="filters">
-        <button class="filter-btn active" data-filter="all">Все услуги</button>
-        <button class="filter-btn" data-filter="hair">Стрижки</button>
-        <button class="filter-btn" data-filter="beard">Борода и уход</button>
-        <button class="filter-btn" data-filter="combo">Комбо-пакеты</button>
-      </div>
-    </div>
-
-    <div class="service-list" id="serviceList">
-
-      <article class="service-row spotlight" data-category="hair" data-service="haircut">
-        <span class="service-index">01</span>
-        <div>
-          <h3 class="service-name">Мужская стрижка</h3>
-          <p class="service-detail">Консультация · мытьё · форма · укладка премиальными средствами</p>
-        </div>
-        <div class="service-price">2 200 ₽</div>
-        <div class="service-action">
-          <span class="service-time">60 мин</span>
-          <button class="add-service" data-add="haircut">+ Добавить</button>
-        </div>
-      </article>
-
-      <article class="service-row spotlight" data-category="beard" data-service="beard">
-        <span class="service-index">02</span>
-        <div>
-          <h3 class="service-name">Моделирование бороды</h3>
-          <p class="service-detail">Геометрия · контур · горячее полотенце · уход за кожей</p>
-        </div>
-        <div class="service-price">1 600 ₽</div>
-        <div class="service-action">
-          <span class="service-time">45 мин</span>
-          <button class="add-service" data-add="beard">+ Добавить</button>
-        </div>
-      </article>
-
-      <article class="service-row spotlight" data-category="beard" data-service="shave">
-        <span class="service-index">03</span>
-        <div>
-          <h3 class="service-name">Королевское бритьё</h3>
-          <p class="service-detail">Опасная бритва · горячие полотенца · расслабляющий ритуал</p>
-        </div>
-        <div class="service-price">2 000 ₽</div>
-        <div class="service-action">
-          <span class="service-time">45 мин</span>
-          <button class="add-service" data-add="shave">+ Добавить</button>
-        </div>
-      </article>
-
-      <article class="service-row spotlight" data-category="combo" data-service="combo">
-        <span class="service-index">04</span>
-        <div>
-          <h3 class="service-name">Комбо «Стрижка + Борода»</h3>
-          <p class="service-detail">Полный образ · индивидуальная форма · комплексный уход</p>
-        </div>
-        <div class="service-price">3 400 ₽</div>
-        <div class="service-action">
-          <span class="service-time">90 мин</span>
-          <button class="add-service" data-add="combo">+ Добавить</button>
-        </div>
-      </article>
-
-      <article class="service-row spotlight" data-category="combo" data-service="father">
-        <span class="service-index">05</span>
-        <div>
-          <h3 class="service-name">Отец + Сын</h3>
-          <p class="service-detail">Два образа · индивидуальная консультация · семейный ритуал</p>
-        </div>
-        <div class="service-price">3 600 ₽</div>
-        <div class="service-action">
-          <span class="service-time">90 мин</span>
-          <button class="add-service" data-add="father">+ Добавить</button>
-        </div>
-      </article>
-
-      <article class="service-row spotlight" data-category="beard" data-service="mask">
-        <span class="service-index">06</span>
-        <div>
-          <h3 class="service-name">Уход за лицом Black Mask</h3>
-          <p class="service-detail">Очищение · чёрная маска · восстановление и увлажнение</p>
-        </div>
-        <div class="service-price">1 200 ₽</div>
-        <div class="service-action">
-          <span class="service-time">30 мин</span>
-          <button class="add-service" data-add="mask">+ Добавить</button>
-        </div>
-      </article>
-
-    </div>
-  </div>
-</section>
-
-<div class="marquee">
-  <div class="marquee-track">
-    <div class="marquee-item">YOUR STYLE · YOUR RULES <span>✳</span> BLADE BARBER CLUB <span>✳</span> PRECISION IS EVERYTHING <span>✳</span> YOUR STYLE · YOUR RULES <span>✳</span></div>
-    <div class="marquee-item" aria-hidden="true">YOUR STYLE · YOUR RULES <span>✳</span> BLADE BARBER CLUB <span>✳</span> PRECISION IS EVERYTHING <span>✳</span> YOUR STYLE · YOUR RULES <span>✳</span></div>
-  </div>
-</div>
-
-<section class="section" id="masters">
-  <div class="container">
-    <div class="eyebrow">02 / НАША КОМАНДА</div>
-    <h2 class="section-heading">ЛЮДИ, КОТОРЫЕ<br><span>ЗНАЮТ СВОЁ ДЕЛО</span></h2>
-    <p class="section-description">Не просто мастера. Архитекторы мужского стиля с вниманием к деталям и индивидуальному характеру.</p>
-
-    <div class="barbers-grid">
-
-      <article class="barber-card spotlight" data-barber="Артём">
-        <div class="barber-image">
-          <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=700&q=85" alt="Барбер Артём" loading="lazy">
-        </div>
-        <div class="barber-info">
-          <h3 class="barber-name">АРТЁМ</h3>
-          <p class="barber-specialty">Classic cuts · Skin fade · Архитектура бороды</p>
-          <div class="barber-bottom">
-            <span class="barber-experience">8 ЛЕТ ОПЫТА</span>
-            <button class="barber-select" data-barber-select="Артём">Выбрать мастера ↗</button>
-          </div>
-        </div>
-      </article>
-
-      <article class="barber-card spotlight" data-barber="Максим">
-        <div class="barber-image">
-          <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=700&q=85" alt="Барбер Максим" loading="lazy">
-        </div>
-        <div class="barber-info">
-          <h3 class="barber-name">МАКСИМ</h3>
-          <p class="barber-specialty">Modern fade · Textured cuts · Men's styling</p>
-          <div class="barber-bottom">
-            <span class="barber-experience">6 ЛЕТ ОПЫТА</span>
-            <button class="barber-select" data-barber-select="Максим">Выбрать мастера ↗</button>
-          </div>
-        </div>
-      </article>
-
-      <article class="barber-card spotlight" data-barber="Денис">
-        <div class="barber-image">
-          <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=700&q=85" alt="Барбер Денис" loading="lazy">
-        </div>
-        <div class="barber-info">
-          <h3 class="barber-name">ДЕНИС</h3>
-          <p class="barber-specialty">Royal shave · Beard design · Classic style</p>
-          <div class="barber-bottom">
-            <span class="barber-experience">7 ЛЕТ ОПЫТА</span>
-            <button class="barber-select" data-barber-select="Денис">Выбрать мастера ↗</button>
-          </div>
-        </div>
-      </article>
-
-    </div>
-  </div>
-</section>
-
-<section class="section booking-section" id="booking">
-  <div class="container">
-    <div class="eyebrow">03 / ТВОЙ ВИЗИТ</div>
-    <h2 class="section-heading">СОЗДАЙ СВОЙ<br><span>ИДЕАЛЬНЫЙ ВИЗИТ</span></h2>
-    <p class="section-description">Выбери услуги, мастера и удобное время. Стоимость и длительность рассчитаются автоматически.</p>
-
-    <div class="booking-layout">
-
-      <form class="booking-panel" id="bookingForm">
-
-        <div class="form-section">
-          <div class="form-label"><span>01</span> ВЫБЕРИ УСЛУГИ</div>
-
-          <div class="booking-services">
-
-            <label class="booking-option">
-              <input type="checkbox" name="services" value="haircut" data-price="2200" data-duration="60">
-              <span class="option-text">Мужская стрижка</span>
-              <span class="option-price">2 200 ₽</span>
-            </label>
-
-            <label class="booking-option">
-              <input type="checkbox" name="services" value="beard" data-price="1600" data-duration="45">
-              <span class="option-text">Моделирование бороды</span>
-              <span class="option-price">1 600 ₽</span>
-            </label>
-
-            <label class="booking-option">
-              <input type="checkbox" name="services" value="shave" data-price="2000" data-duration="45">
-              <span class="option-text">Королевское бритьё опасной бритвой</span>
-              <span class="option-price">2 000 ₽</span>
-            </label>
-
-            <label class="booking-option">
-              <input type="checkbox" name="services" value="combo" data-price="3400" data-duration="90">
-              <span class="option-text">Комбо «Стрижка + Борода»</span>
-              <span class="option-price">3 400 ₽</span>
-            </label>
-
-            <label class="booking-option">
-              <input type="checkbox" name="services" value="father" data-price="3600" data-duration="90">
-              <span class="option-text">Отец + Сын</span>
-              <span class="option-price">3 600 ₽</span>
-            </label>
-
-            <label class="booking-option">
-              <input type="checkbox" name="services" value="mask" data-price="1200" data-duration="30">
-              <span class="option-text">Уход за лицом Black Mask</span>
-              <span class="option-price">1 200 ₽</span>
-            </label>
-
-          </div>
-        </div>
-
-        <div class="form-section">
-          <label class="first-visit">
-            <input type="checkbox" id="firstVisit">
-            <span>Первый визит — получить скидку −20%</span>
-          </label>
-        </div>
-
-        <div class="form-section">
-          <div class="form-label"><span>02</span> ВЫБЕРИ МАСТЕРА</div>
-          <div class="field">
-            <label for="barberSelect">ТВОЙ БАРБЕР</label>
-            <select id="barberSelect" name="barber" required>
-              <option value="">Выбери мастера</option>
-              <option value="Артём">Артём · 8 лет опыта</option>
-              <option value="Максим">Максим · 6 лет опыта</option>
-              <option value="Денис">Денис · 7 лет опыта</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="form-section">
-          <div class="form-label"><span>03</span> ДАТА И ВРЕМЯ</div>
-
-          <div class="select-grid">
-            <div class="field">
-              <label for="bookingDate">ДАТА ВИЗИТА</label>
-              <input type="date" id="bookingDate" name="date" required>
-            </div>
-
-            <div class="field">
-              <label for="bookingName">ТВОЁ ИМЯ</label>
-              <input type="text" id="bookingName" name="name" placeholder="Как к тебе обращаться?" required maxlength="80">
-            </div>
-          </div>
-
-          <div class="field" style="margin-top:17px">
-            <label for="bookingPhone">НОМЕР ТЕЛЕФОНА</label>
-            <input type="tel" id="bookingPhone" name="phone" placeholder="+7 (999) 123-45-67" required maxlength="20">
-          </div>
-
-          <div class="field" style="margin-top:20px">
-            <label>СВОБОДНЫЕ СЛОТЫ</label>
-            <div class="slots" id="slots">
-              <button type="button" class="slot" data-time="12:00">12:00</button>
-              <button type="button" class="slot" data-time="14:30">14:30</button>
-              <button type="button" class="slot" data-time="17:00">17:00</button>
-              <button type="button" class="slot" data-time="19:30">19:30</button>
-              <button type="button" class="slot" data-time="21:00">21:00</button>
-            </div>
-          </div>
-        </div>
-
-        <input type="hidden" name="access_key" value="694cf0d1-fe97-4996-aae7-fea3fc7e0b3a">
-        <input type="hidden" name="subject" value="Новая запись — BLADE BARBER CLUB">
-        <input type="hidden" name="from_name" value="BLADE BARBER CLUB">
-        <input type="checkbox" name="botcheck" style="display:none">
-
-        <button class="btn btn-primary booking-submit magnetic" type="submit" id="submitButton">
-          Подтвердить запись ↗
-        </button>
-
-        <div class="form-message" id="formMessage" role="status" aria-live="polite"></div>
-
-        <p class="booking-privacy">
-          Нажимая кнопку, вы соглашаетесь на обработку персональных данных
-          для организации записи.
-        </p>
-
-      </form>
-
-      <aside class="booking-summary">
-        <div class="eyebrow">YOUR VISIT</div>
-        <h3 class="summary-title">ТВОЙ ВИЗИТ</h3>
-        <p class="summary-subtitle">Персональный расчёт стоимости и продолжительности процедуры.</p>
-
-        <div class="summary-line">
-          <span>Выбранные услуги</span>
-          <strong id="summaryCount">0</strong>
-        </div>
-
-        <div class="summary-line">
-          <span>Продолжительность</span>
-          <strong id="summaryDuration">0 мин</strong>
-        </div>
-
-        <div class="summary-line">
-          <span>Мастер</span>
-          <strong id="summaryBarber">Не выбран</strong>
-        </div>
-
-        <div class="summary-line">
-          <span>Дата и время</span>
-          <strong id="summaryDate">Не выбрано</strong>
-        </div>
-
-        <div class="summary-total">
-          <div><small>ИТОГО К ОПЛАТЕ</small></div>
-          <strong id="summaryTotal">0 ₽</strong>
-        </div>
-
-        <p class="discount-note" id="discountNote" style="display:none">
-          ✓ Скидка первого визита −20% применена
-        </p>
-
-        <button class="btn btn-outline booking-submit" type="button" id="copyBooking">
-          Скопировать детали визита ↗
-        </button>
-      </aside>
-
-    </div>
-  </div>
-</section>
-
-<section class="section" id="atmosphere">
-  <div class="container">
-    <div class="eyebrow">04 / ПРОСТРАНСТВО BLADE</div>
-    <h2 class="section-heading">ТЕРРИТОРИЯ<br><span>МУЖСКОГО ХАРАКТЕРА</span></h2>
-    <p class="section-description">Место, где можно отключиться от городского шума, выпить хороший кофе и уделить время себе.</p>
-
-    <div class="atmosphere-grid">
-      <div class="atmosphere-image">
-        <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=1000&q=85" alt="Атмосфера барбершопа" loading="lazy">
-      </div>
-      <div class="atmosphere-image">
-        <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=800&q=85" alt="Рабочее место барбера" loading="lazy">
-      </div>
-      <div class="atmosphere-image">
-        <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=800&q=85" alt="Профессиональная стрижка" loading="lazy">
-      </div>
-    </div>
-  </div>
-</section>
-
-</main>
-
-<footer class="footer">
-  <div class="container">
-
-    <div class="footer-top">
-      <div>
-        <div class="footer-logo">BLADE <span>//</span> CLUB</div>
-        <p class="footer-copy">Точная геометрия. Мужской характер.<br>Москва · Barber culture since 2018.</p>
-      </div>
-
-      <div class="footer-links">
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-inner">
+      <a class="logo" href="#home">BLADE <span>//</span> BARBER CLUB</a>
+
+      <nav class="nav" aria-label="Основная навигация">
         <a href="#services">Услуги</a>
-        <a href="#masters">Мастера</a>
-        <a href="#atmosphere">Атмосфера</a>
+        <a href="#barbers">Барберы</a>
         <a href="#booking">Запись</a>
+        <a href="#about">Атмосфера</a>
+      </nav>
+
+      <a class="header-cta magnetic" href="#booking">ЗАПИСАТЬСЯ ↗</a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+
+        <div class="hero-copy">
+          <div class="eyebrow">BARBER CULTURE / EST. 2018</div>
+
+          <h1>
+            Искусство<br>
+            <span class="outline">точности.</span><br>
+            Стиль —<br>
+            это <span class="accent">характер.</span>
+          </h1>
+
+          <p class="hero-description">
+            Не просто стрижка. Персональный подход, точная работа
+            мастера и атмосфера настоящего мужского клуба.
+            Твой стиль начинается здесь.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#booking" class="btn magnetic">ЗАБРОНИРОВАТЬ ВИЗИТ <span>↗</span></a>
+            <a href="#services" class="btn btn-outline">НАШИ УСЛУГИ</a>
+          </div>
+
+          <div class="hero-meta">
+            <div>
+              <strong>8<span class="accent">+</span></strong>
+              <span>Лет опыта</span>
+            </div>
+            <div>
+              <strong>12K<span class="accent">+</span></strong>
+              <span>Довольных клиентов</span>
+            </div>
+            <div>
+              <strong>4.9</strong>
+              <span>Средняя оценка</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual" id="heroVisual">
+          <div class="hero-photo-wrap" id="heroTilt">
+            <img
+              class="hero-photo"
+              id="heroPhoto"
+              src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=1200&q=85"
+              alt="Интерьер барбершопа"
+            >
+
+            <div class="hero-photo-caption">
+              <div>
+                <strong>THE ART OF BARBERING</strong>
+                <span>PRECISION IN EVERY DETAIL</span>
+              </div>
+              <span>01 / 04</span>
+            </div>
+          </div>
+
+          <div class="floating-card">
+            <div class="rating">★★★★★</div>
+            <strong>4.9 / 5.0</strong>
+            <p>Рейтинг по отзывам наших клиентов</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <div class="marquee-item">
+          PRECISION <span>✳</span> STYLE <span>✳</span> CHARACTER <span>✳</span>
+          CRAFTSMANSHIP <span>✳</span> BLADE BARBER CLUB <span>✳</span>
+        </div>
+        <div class="marquee-item">
+          PRECISION <span>✳</span> STYLE <span>✳</span> CHARACTER <span>✳</span>
+          CRAFTSMANSHIP <span>✳</span> BLADE BARBER CLUB <span>✳</span>
+        </div>
       </div>
     </div>
 
-    <div class="footer-bottom">
-      <span>© 2026 BLADE BARBER CLUB</span>
-      <span>BUILT WITH PRECISION.</span>
+    <!-- SERVICES -->
+    <section class="section services" id="services">
+      <div class="container">
+
+        <div class="services-top">
+          <div class="section-heading">
+            <div class="eyebrow">OUR SERVICES / 01</div>
+            <h2>Выбери свой<br><span class="accent">ритуал.</span></h2>
+            <p>
+              От точной классики до комплексного ухода.
+              Каждая услуга — внимание к деталям и индивидуальный подход.
+            </p>
+          </div>
+        </div>
+
+        <div class="filters" role="group" aria-label="Фильтр услуг">
+          <button class="filter-btn active" data-filter="all">Все услуги</button>
+          <button class="filter-btn" data-filter="hair">Стрижки</button>
+          <button class="filter-btn" data-filter="beard">Борода и уход</button>
+          <button class="filter-btn" data-filter="combo">Комбо-пакеты</button>
+        </div>
+
+        <div class="service-list" id="serviceList">
+
+          <div class="service-row"
+               data-category="hair"
+               data-service="haircut"
+               data-preview="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600&q=80">
+            <span class="service-number">01</span>
+            <div class="service-info">
+              <h3>Мужская стрижка</h3>
+              <p>Подбор формы, мытьё и укладка</p>
+            </div>
+            <span class="service-duration">45 MIN</span>
+            <span class="service-price">2 200 ₽</span>
+            <button class="service-add" data-add-service="haircut" aria-label="Добавить мужскую стрижку">+</button>
+          </div>
+
+          <div class="service-row"
+               data-category="beard"
+               data-service="beard"
+               data-preview="https://images.unsplash.com/photo-1621607512214-68297480165e?w=600&q=80">
+            <span class="service-number">02</span>
+            <div class="service-info">
+              <h3>Моделирование бороды</h3>
+              <p>Архитектура формы и контуринг</p>
+            </div>
+            <span class="service-duration">30 MIN</span>
+            <span class="service-price">1 600 ₽</span>
+            <button class="service-add" data-add-service="beard" aria-label="Добавить моделирование бороды">+</button>
+          </div>
+
+          <div class="service-row"
+               data-category="beard"
+               data-service="shave"
+               data-preview="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&q=80">
+            <span class="service-number">03</span>
+            <div class="service-info">
+              <h3>Королевское бритьё опасной бритвой</h3>
+              <p>Горячее полотенце и классическая техника</p>
+            </div>
+            <span class="service-duration">60 MIN</span>
+            <span class="service-price">2 000 ₽</span>
+            <button class="service-add" data-add-service="shave" aria-label="Добавить королевское бритьё">+</button>
+          </div>
+
+          <div class="service-row"
+               data-category="combo"
+               data-service="combo"
+               data-preview="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600&q=80">
+            <span class="service-number">04</span>
+            <div class="service-info">
+              <h3>Комбо «Стрижка + Борода»</h3>
+              <p>Полное обновление образа</p>
+            </div>
+            <span class="service-duration">75 MIN</span>
+            <span class="service-price">3 400 ₽</span>
+            <button class="service-add" data-add-service="combo" aria-label="Добавить комбо">+</button>
+          </div>
+
+          <div class="service-row"
+               data-category="combo"
+               data-service="father"
+               data-preview="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&q=80">
+            <span class="service-number">05</span>
+            <div class="service-info">
+              <h3>Отец + Сын</h3>
+              <p>Два образа, один общий ритуал</p>
+            </div>
+            <span class="service-duration">75 MIN</span>
+            <span class="service-price">3 600 ₽</span>
+            <button class="service-add" data-add-service="father" aria-label="Добавить услугу отец и сын">+</button>
+          </div>
+
+          <div class="service-row"
+               data-category="beard"
+               data-service="mask"
+               data-preview="https://images.unsplash.com/photo-1621607512214-68297480165e?w=600&q=80">
+            <span class="service-number">06</span>
+            <div class="service-info">
+              <h3>Уход за лицом Black Mask</h3>
+              <p>Очищение и восстановление кожи</p>
+            </div>
+            <span class="service-duration">20 MIN</span>
+            <span class="service-price">1 200 ₽</span>
+            <button class="service-add" data-add-service="mask" aria-label="Добавить уход за лицом">+</button>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- BARBERS -->
+    <section class="section" id="barbers">
+      <div class="container">
+
+        <div class="section-heading">
+          <div class="eyebrow">THE TEAM / 02</div>
+          <h2>Мастера своего<br><span class="accent">дела.</span></h2>
+          <p>
+            За каждым точным движением — опыт, характер и собственный взгляд на стиль.
+          </p>
+        </div>
+
+        <div class="barbers-grid">
+
+          <article class="barber-card">
+            <div class="barber-image">
+              <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=700&q=85" alt="Барбер Алексей">
+            </div>
+            <div class="barber-content">
+              <div class="barber-top">
+                <h3>Алексей Волков</h3>
+                <span class="barber-number">01 / MASTER</span>
+              </div>
+              <p>Классические формы, skin fade и индивидуальная архитектура стрижки.</p>
+              <div class="barber-footer">
+                <span class="barber-experience">ОПЫТ: 8 ЛЕТ</span>
+                <button class="barber-select" data-barber="Алексей Волков">ВЫБРАТЬ ↗</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="barber-card">
+            <div class="barber-image">
+              <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=700&q=85" alt="Барбер Максим">
+            </div>
+            <div class="barber-content">
+              <div class="barber-top">
+                <h3>Максим Орлов</h3>
+                <span class="barber-number">02 / MASTER</span>
+              </div>
+              <p>Современные текстуры, сложные переходы и работа с формой бороды.</p>
+              <div class="barber-footer">
+                <span class="barber-experience">ОПЫТ: 6 ЛЕТ</span>
+                <button class="barber-select" data-barber="Максим Орлов">ВЫБРАТЬ ↗</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="barber-card">
+            <div class="barber-image">
+              <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=700&q=85" alt="Барбер Дмитрий">
+            </div>
+            <div class="barber-content">
+              <div class="barber-top">
+                <h3>Дмитрий Ковалёв</h3>
+                <span class="barber-number">03 / MASTER</span>
+              </div>
+              <p>Классическое бритьё, точный контуринг и премиальный уход.</p>
+              <div class="barber-footer">
+                <span class="barber-experience">ОПЫТ: 10 ЛЕТ</span>
+                <button class="barber-select" data-barber="Дмитрий Ковалёв">ВЫБРАТЬ ↗</button>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- BOOKING -->
+    <section class="section booking" id="booking">
+      <div class="container booking-grid">
+
+        <div class="booking-intro">
+          <div class="eyebrow">BOOK YOUR VISIT / 03</div>
+          <h2>Твой стиль.<br>Твои <span class="accent">правила.</span></h2>
+          <p>
+            Собери свой визит: выбери услуги, мастера и удобное время.
+            Мы подготовим всё к твоему приходу.
+          </p>
+
+          <div class="booking-note">
+            <span>✳</span>
+            <div>
+              Выбери несколько услуг, чтобы собрать персональный комплекс.
+              Итоговая стоимость и длительность обновляются автоматически.
+            </div>
+          </div>
+        </div>
+
+        <form class="booking-panel" id="bookingForm">
+
+          <input type="hidden" name="access_key" value="694cf0d1-fe97-4996-aae7-fea3fc7e0b3a">
+          <input type="hidden" name="subject" value="Новая заявка — BLADE BARBER CLUB">
+          <input type="hidden" name="from_name" value="BLADE BARBER CLUB">
+          <input type="checkbox" name="botcheck" style="display:none">
+
+          <div class="booking-step">
+            <div class="step-heading">
+              <span class="step-index">01</span>
+              <h3>Выбери услуги</h3>
+            </div>
+
+            <div class="booking-services">
+
+              <label class="booking-option">
+                <input type="checkbox" class="service-check" name="services[]" value="Мужская стрижка" data-id="haircut" data-price="2200" data-duration="45">
+                <span class="option-text">
+                  <strong>Мужская стрижка</strong>
+                  <small>2 200 ₽ · 45 MIN</small>
+                </span>
+              </label>
+
+              <label class="booking-option">
+                <input type="checkbox" class="service-check" name="services[]" value="Моделирование бороды" data-id="beard" data-price="1600" data-duration="30">
+                <span class="option-text">
+                  <strong>Моделирование бороды</strong>
+                  <small>1 600 ₽ · 30 MIN</small>
+                </span>
+              </label>
+
+              <label class="booking-option">
+                <input type="checkbox" class="service-check" name="services[]" value="Королевское бритьё" data-id="shave" data-price="2000" data-duration="60">
+                <span class="option-text">
+                  <strong>Королевское бритьё</strong>
+                  <small>2 000 ₽ · 60 MIN</small>
+                </span>
+              </label>
+
+              <label class="booking-option">
+                <input type="checkbox" class="service-check" name="services[]" value="Стрижка + Борода" data-id="combo" data-price="3400" data-duration="75">
+                <span class="option-text">
+                  <strong>Комбо «Стрижка + Борода»</strong>
+                  <small>3 400 ₽ · 75 MIN</small>
+                </span>
+              </label>
+
+              <label class="booking-option">
+                <input type="checkbox" class="service-check" name="services[]" value="Отец + Сын" data-id="father" data-price="3600" data-duration="75">
+                <span class="option-text">
+                  <strong>Отец + Сын</strong>
+                  <small>3 600 ₽ · 75 MIN</small>
+                </span>
+              </label>
+
+              <label class="booking-option">
+                <input type="checkbox" class="service-check" name="services[]" value="Black Mask" data-id="mask" data-price="1200" data-duration="20">
+                <span class="option-text">
+                  <strong>Уход за лицом Black Mask</strong>
+                  <small>1 200 ₽ · 20 MIN</small>
+                </span>
+              </label>
+
+            </div>
+
+            <label class="discount-option">
+              <input type="checkbox" id="firstVisit" name="first_visit" value="Да">
+              <span>Я впервые в BLADE — применить <strong>скидку 20%</strong></span>
+            </label>
+          </div>
+
+          <div class="booking-step">
+            <div class="step-heading">
+              <span class="step-index">02</span>
+              <h3>Выбери мастера и дату</h3>
+            </div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="barber">Барбер</label>
+                <select id="barber" name="barber" required>
+                  <option value="">Выбрать мастера</option>
+                  <option value="Алексей Волков">Алексей Волков</option>
+                  <option value="Максим Орлов">Максим Орлов</option>
+                  <option value="Дмитрий Ковалёв">Дмитрий Ковалёв</option>
+                  <option value="Любой свободный мастер">Любой свободный мастер</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="visitDate">Дата визита</label>
+                <input type="date" id="visitDate" name="date" required>
+              </div>
+            </div>
+          </div>
+
+          <div class="booking-step">
+            <div class="step-heading">
+              <span class="step-index">03</span>
+              <h3>Выбери время</h3>
+            </div>
+
+            <div class="slots" id="slots">
+              <button type="button" class="slot-btn" data-slot="12:00">12:00</button>
+              <button type="button" class="slot-btn" data-slot="14:30">14:30</button>
+              <button type="button" class="slot-btn" data-slot="17:00">17:00</button>
+              <button type="button" class="slot-btn" data-slot="19:30">19:30</button>
+              <button type="button" class="slot-btn" data-slot="21:00">21:00</button>
+            </div>
+
+            <input type="hidden" id="selectedSlot" name="time" required>
+          </div>
+
+          <div class="booking-step">
+            <div class="step-heading">
+              <span class="step-index">04</span>
+              <h3>Контактные данные</h3>
+            </div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="clientName">Твоё имя</label>
+                <input type="text" id="clientName" name="name" placeholder="Например, Александр" required>
+              </div>
+
+              <div class="field">
+                <label for="clientPhone">Телефон</label>
+                <input type="tel" id="clientPhone" name="phone" placeholder="+7 (___) ___-__-__" required>
+              </div>
+            </div>
+          </div>
+
+          <div class="booking-summary">
+            <div class="summary-line">
+              <span>Выбранные услуги</span>
+              <strong id="summaryCount">0</strong>
+            </div>
+            <div class="summary-line">
+              <span>Длительность визита</span>
+              <strong id="summaryDuration">0 MIN</strong>
+            </div>
+            <div class="summary-line">
+              <span>Скидка</span>
+              <strong id="summaryDiscount">0 ₽</strong>
+            </div>
+
+            <div class="summary-total">
+              <span>ИТОГО К ОПЛАТЕ</span>
+              <strong><span id="summaryPrice">0</span> ₽</strong>
+            </div>
+          </div>
+
+          <button type="submit" class="btn booking-submit magnetic" id="submitBooking">
+            ПОДТВЕРДИТЬ ЗАПИСЬ <span>↗</span>
+          </button>
+
+          <p class="form-message" id="formMessage" role="status" aria-live="polite"></p>
+
+        </form>
+      </div>
+    </section>
+
+    <!-- ATMOSPHERE -->
+    <section class="section" id="about">
+      <div class="container">
+
+        <div class="section-heading">
+          <div class="eyebrow">THE ATMOSPHERE / 04</div>
+          <h2>Больше, чем<br><span class="accent">барбершоп.</span></h2>
+          <p>
+            Пространство, где детали имеют значение.
+            Хорошая музыка, правильная атмосфера и мастера, которые знают своё дело.
+          </p>
+        </div>
+
+        <div class="atmosphere-grid">
+          <article class="atmosphere-card">
+            <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=1200&q=85" alt="Интерьер BLADE">
+            <div class="atmosphere-content">
+              <span>01 / SPACE</span>
+              <h3>Твоя территория</h3>
+            </div>
+          </article>
+
+          <article class="atmosphere-card">
+            <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=900&q=85" alt="Работа барбера">
+            <div class="atmosphere-content">
+              <span>02 / CRAFT</span>
+              <h3>Точность в деталях</h3>
+            </div>
+          </article>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="logo" href="#home">BLADE <span>//</span> BARBER CLUB</a>
+          <p>
+            Искусство точности. Мужской стиль, профессиональный барберинг
+            и внимание к каждой детали.
+          </p>
+        </div>
+
+        <div class="footer-links">
+          <a href="#services">Услуги</a>
+          <a href="#barbers">Барберы</a>
+          <a href="#booking">Запись</a>
+          <a href="#about">О клубе</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 BLADE BARBER CLUB. ALL RIGHTS RESERVED.</span>
+        <span>BUILT WITH PRECISION.</span>
+      </div>
+
     </div>
+  </footer>
 
+  <!-- FLOATING SERVICE PREVIEW -->
+  <div class="service-preview" id="servicePreview" aria-hidden="true">
+    <img id="previewImage" src="" alt="">
+    <div class="service-preview-label" id="previewLabel"></div>
   </div>
-</footer>
 
-<button class="to-top" id="toTop" aria-label="Наверх">↑</button>
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 
-<script>
-(() => {
-  "use strict";
+  <script>
+    (() => {
+      "use strict";
 
-  const $ = (selector, root = document) => root.querySelector(selector);
-  const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const hasGSAP = typeof gsap !== "undefined";
 
-  const money = value =>
-    new Intl.NumberFormat("ru-RU").format(Math.round(value)) + " ₽";
-
-  const reducedMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-  ).matches;
-
-  const hasGSAP = Boolean(window.gsap && window.ScrollTrigger);
-
-  if (hasGSAP) {
-    gsap.registerPlugin(ScrollTrigger);
-  }
-
-  const serviceData = {
-    haircut: { name: "Мужская стрижка", price: 2200, duration: 60 },
-    beard: { name: "Моделирование бороды", price: 1600, duration: 45 },
-    shave: { name: "Королевское бритьё", price: 2000, duration: 45 },
-    combo: { name: "Комбо «Стрижка + Борода»", price: 3400, duration: 90 },
-    father: { name: "Отец + Сын", price: 3600, duration: 90 },
-    mask: { name: "Уход за лицом Black Mask", price: 1200, duration: 30 }
-  };
-
-  let selectedTime = "";
-  let previousTotal = 0;
-  let previousDuration = 0;
-  let totalTween = null;
-  let durationTween = null;
-  let filterAnimation = null;
-
-  const form = $("#bookingForm");
-  const firstVisit = $("#firstVisit");
-  const dateInput = $("#bookingDate");
-  const barberInput = $("#barberSelect");
-
-  const dateToday = new Date();
-
-  const localDate = [
-    dateToday.getFullYear(),
-    String(dateToday.getMonth() + 1).padStart(2, "0"),
-    String(dateToday.getDate()).padStart(2, "0")
-  ].join("-");
-
-  dateInput.min = localDate;
-  dateInput.value = localDate;
-
-  // BOOKING CALCULATOR
-
-  function getSelectedServices() {
-    return $$('input[name="services"]:checked').map(input => ({
-      id: input.value,
-      ...serviceData[input.value]
-    }));
-  }
-
-  function getBookingData() {
-    const services = getSelectedServices();
-
-    const subtotal = services.reduce(
-      (sum, item) => sum + item.price, 0
-    );
-
-    const duration = services.reduce(
-      (sum, item) => sum + item.duration, 0
-    );
-
-    const discount = firstVisit.checked
-      ? Math.round(subtotal * 0.2)
-      : 0;
-
-    return {
-      services,
-      subtotal,
-      discount,
-      total: subtotal - discount,
-      duration,
-      barber: barberInput.value,
-      date: dateInput.value,
-      time: selectedTime,
-      name: $("#bookingName").value.trim(),
-      phone: $("#bookingPhone").value.trim()
-    };
-  }
-
-  // SMOOTH NUMBER ANIMATION
-
-  function animateNumber(element, from, to, suffix, type) {
-    if (!element) return;
-
-    const value = { current: from };
-
-    if (!hasGSAP || reducedMotion) {
-      element.textContent =
-        Math.round(to).toLocaleString("ru-RU") + suffix;
-      return;
-    }
-
-    gsap.to(value, {
-      current: to,
-      duration: 0.65,
-      ease: "power3.out",
-      overwrite: true,
-      onUpdate: () => {
-        const number = Math.round(value.current);
-
-        element.textContent =
-          type === "money"
-            ? money(number)
-            : number.toLocaleString("ru-RU") + suffix;
-      },
-      onComplete: () => {
-        element.textContent =
-          type === "money"
-            ? money(to)
-            : Math.round(to).toLocaleString("ru-RU") + suffix;
-      }
-    });
-  }
-
-  function animateSummary(data) {
-    animateNumber(
-      $("#summaryTotal"),
-      previousTotal,
-      data.total,
-      " ₽",
-      "money"
-    );
-
-    animateNumber(
-      $("#summaryDuration"),
-      previousDuration,
-      data.duration,
-      " мин",
-      "duration"
-    );
-
-    previousTotal = data.total;
-    previousDuration = data.duration;
-  }
-
-  function renderBooking() {
-    const data = getBookingData();
-
-    $("#summaryCount").textContent = data.services.length;
-    $("#summaryBarber").textContent = data.barber || "Не выбран";
-
-    $("#summaryDate").textContent =
-      data.date
-        ? new Date(data.date + "T12:00:00").toLocaleDateString("ru-RU") +
-          (data.time ? " · " + data.time : "")
-        : "Не выбрано";
-
-    animateSummary(data);
-
-    $("#discountNote").style.display =
-      data.discount > 0 ? "block" : "none";
-
-    return data;
-  }
-
-  // SERVICE CHECKBOXES
-
-  $$('input[name="services"]').forEach(input => {
-    input.addEventListener("change", () => {
-      renderBooking();
-      updateServiceButtons();
-    });
-  });
-
-  firstVisit.addEventListener("change", renderBooking);
-  barberInput.addEventListener("change", renderBooking);
-  dateInput.addEventListener("change", renderBooking);
-
-  $("#bookingName").addEventListener("input", renderBooking);
-
-  function updateServiceButtons() {
-    $$(".add-service").forEach(button => {
-      const input = $('input[value="' + button.dataset.add + '"]', form);
-      const selected = input.checked;
-
-      button.classList.toggle("selected", selected);
-      button.textContent = selected ? "✓ Добавлено" : "+ Добавить";
-    });
-  }
-
-  // ADD SERVICE FROM PRICE LIST
-
-  $$(".add-service").forEach(button => {
-    button.addEventListener("click", () => {
-      const input = $('input[value="' + button.dataset.add + '"]', form);
-
-      input.checked = !input.checked;
-
-      input.dispatchEvent(
-        new Event("change", { bubbles: true })
-      );
-
-      document.querySelector("#booking").scrollIntoView({
-        behavior: reducedMotion ? "auto" : "smooth",
-        block: "start"
-      });
-    });
-  });
-
-  // CASCADE FILTER ANIMATION
-
-  function filterServices(filter) {
-    const rows = $$(".service-row");
-    const visibleRows = rows.filter(row => {
-      return filter === "all" || row.dataset.category === filter;
-    });
-
-    rows.forEach(row => {
-      if (!visibleRows.includes(row)) {
-        row.classList.add("hidden");
-      }
-    });
-
-    visibleRows.forEach(row => {
-      row.classList.remove("hidden");
-    });
-
-    if (hasGSAP && !reducedMotion && visibleRows.length) {
-      if (filterAnimation) {
-        filterAnimation.kill();
+      if (hasGSAP && typeof ScrollTrigger !== "undefined") {
+        gsap.registerPlugin(ScrollTrigger);
       }
 
-      filterAnimation = gsap.fromTo(
-        visibleRows,
-        {
-          y: 14
-        },
-        {
-          y: 0,
-          duration: 0.4,
-          stagger: 0.05,
-          ease: "power3.out",
-          clearProps: "transform"
-        }
-      );
-    }
-  }
-
-  $$(".filter-btn").forEach(button => {
-    button.addEventListener("click", () => {
-      $$(".filter-btn").forEach(item => {
-        item.classList.remove("active");
-      });
-
-      button.classList.add("active");
-
-      filterServices(button.dataset.filter);
-    });
-  });
-
-  // BARBER SELECTION
-
-  $$("[data-barber-select]").forEach(button => {
-    button.addEventListener("click", () => {
-      const barber = button.dataset.barberSelect;
-
-      barberInput.value = barber;
-      renderBooking();
-
-      $$(".barber-card").forEach(card => {
-        card.classList.toggle(
-          "selected",
-          card.dataset.barber === barber
-        );
-      });
-
-      $("#booking").scrollIntoView({
-        behavior: reducedMotion ? "auto" : "smooth"
-      });
-    });
-  });
-
-  // TIME SLOTS
-
-  $$(".slot").forEach(button => {
-    button.addEventListener("click", () => {
-      selectedTime = button.dataset.time;
-
-      $$(".slot").forEach(slot => {
-        slot.classList.remove("active");
-      });
-
-      button.classList.add("active");
-
-      renderBooking();
-    });
-  });
-
-  // MAGNETIC BUTTONS
-
-  const canHover = window.matchMedia(
-    "(hover: hover) and (pointer: fine)"
-  ).matches;
-
-  if (canHover && !reducedMotion) {
-    $$(".magnetic").forEach(button => {
-      button.addEventListener("mousemove", event => {
-        const rect = button.getBoundingClientRect();
-
-        const x = event.clientX - rect.left - rect.width / 2;
-        const y = event.clientY - rect.top - rect.height / 2;
-
-        button.style.transform =
-          `translate3d(${x * 0.13}px,${y * 0.18}px,0)`;
-      });
-
-      button.addEventListener("mouseleave", () => {
-        button.style.transform = "translate3d(0,0,0)";
-      });
-    });
-
-    // SPOTLIGHT AND 3D TILT
-
-    $$(".spotlight").forEach(card => {
-      card.addEventListener("mousemove", event => {
-        const rect = card.getBoundingClientRect();
-
-        const x = event.clientX - rect.left;
-        const y = event.clientY - rect.top;
-
-        const px = x / rect.width;
-        const py = y / rect.height;
-
-        card.style.setProperty("--mouse-x", x + "px");
-        card.style.setProperty("--mouse-y", y + "px");
-
-        const rotateY = (px - 0.5) * 5;
-        const rotateX = (0.5 - py) * 5;
-
-        card.style.transform =
-          `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
-      });
-
-      card.addEventListener("mouseleave", () => {
-        card.style.transform =
-          "perspective(1000px) rotateX(0) rotateY(0)";
-      });
-    });
-
-    // CUSTOM CURSOR
-
-    const cursor = $("#cursor");
-
-    document.addEventListener("mousemove", event => {
-      cursor.style.left = event.clientX + "px";
-      cursor.style.top = event.clientY + "px";
-    });
-  }
-
-  // MOBILE MENU
-
-  const menuToggle = $("#menuToggle");
-  const navLinks = $("#navLinks");
-
-  menuToggle.addEventListener("click", () => {
-    const open = navLinks.classList.toggle("open");
-
-    menuToggle.setAttribute("aria-expanded", String(open));
-    menuToggle.textContent = open ? "✕" : "☰";
-  });
-
-  $$("#navLinks a").forEach(link => {
-    link.addEventListener("click", () => {
-      navLinks.classList.remove("open");
-
-      menuToggle.setAttribute("aria-expanded", "false");
-      menuToggle.textContent = "☰";
-    });
-  });
-
-  // SCROLL PROGRESS
-
-  const progress = $("#progress");
-  const toTop = $("#toTop");
-
-  let scrollScheduled = false;
-
-  function updateScroll() {
-    const scrollable =
-      document.documentElement.scrollHeight - window.innerHeight;
-
-    const percent = scrollable > 0
-      ? window.scrollY / scrollable * 100
-      : 0;
-
-    progress.style.width = percent + "%";
-
-    toTop.classList.toggle(
-      "visible",
-      window.scrollY > 600
-    );
-
-    scrollScheduled = false;
-  }
-
-  window.addEventListener("scroll", () => {
-    if (!scrollScheduled) {
-      requestAnimationFrame(updateScroll);
-      scrollScheduled = true;
-    }
-  }, { passive: true });
-
-  toTop.addEventListener("click", () => {
-    window.scrollTo({
-      top: 0,
-      behavior: reducedMotion ? "auto" : "smooth"
-    });
-  });
-
-  // BOOKING MESSAGE
-
-  function bookingMessage(data) {
-    const lines = [
-      "BLADE // BARBER CLUB",
-      "НОВАЯ ЗАЯВКА",
-      "",
-      "Имя: " + data.name,
-      "Телефон: " + data.phone,
-      "Мастер: " + data.barber,
-      "Дата: " + data.date,
-      "Время: " + data.time,
-      "",
-      "Услуги:",
-      ...data.services.map(
-        item => item.name + " — " + money(item.price)
-      ),
-      "",
-      "Продолжительность: " + data.duration + " мин",
-      "Стоимость: " + money(data.total),
-      data.discount ? "Скидка: " + money(data.discount) : ""
-    ];
-
-    return lines.filter(Boolean).join("\n");
-  }
-
-  // COPY BOOKING
-
-  $("#copyBooking").addEventListener("click", async () => {
-    const data = renderBooking();
-
-    if (!data.services.length) {
-      alert("Сначала выбери хотя бы одну услугу.");
-      return;
-    }
-
-    try {
-      await navigator.clipboard.writeText(
-        bookingMessage(data)
-      );
-
-      const button = $("#copyBooking");
-
-      button.textContent = "✓ Скопировано";
-
-      setTimeout(() => {
-        button.textContent = "Скопировать детали визита ↗";
-      }, 2000);
-
-    } catch {
-      alert("Не удалось скопировать. Проверь разрешения браузера.");
-    }
-  });
-
-  // WEB3FORMS SUBMISSION
-
-  form.addEventListener("submit", async event => {
-    event.preventDefault();
-
-    const data = renderBooking();
-    const message = $("#formMessage");
-    const submit = $("#submitButton");
-
-    message.className = "form-message";
-    message.textContent = "";
-
-    if (!data.services.length) {
-      message.classList.add("error");
-      message.textContent = "Выбери хотя бы одну услугу.";
-      return;
-    }
-
-    if (!data.barber) {
-      message.classList.add("error");
-      message.textContent = "Выбери мастера.";
-      return;
-    }
-
-    if (!data.time) {
-      message.classList.add("error");
-      message.textContent = "Выбери время визита.";
-      return;
-    }
-
-    if (!data.name || !data.phone) {
-      message.classList.add("error");
-      message.textContent = "Заполни имя и номер телефона.";
-      return;
-    }
-
-    if (data.date < localDate) {
-      message.classList.add("error");
-      message.textContent = "Выбери сегодняшнюю или будущую дату.";
-      return;
-    }
-
-    const phoneDigits = data.phone.replace(/\D/g, "");
-
-    if (phoneDigits.length < 10) {
-      message.classList.add("error");
-      message.textContent = "Проверь корректность номера телефона.";
-      return;
-    }
-
-    const formData = new FormData(form);
-
-    formData.set("message", bookingMessage(data));
-    formData.set("Имя", data.name);
-    formData.set("Телефон", data.phone);
-    formData.set("Барбер", data.barber);
-    formData.set("Дата", data.date);
-    formData.set("Время", data.time);
-    formData.set(
-      "Услуги",
-      data.services.map(item => item.name).join(", ")
-    );
-    formData.set("Стоимость", money(data.total));
-    formData.set("Длительность", data.duration + " минут");
-    formData.set("Скидка", money(data.discount));
-
-    submit.disabled = true;
-    submit.textContent = "Отправляем заявку...";
-
-    try {
-      const response = await fetch(
-        "https://api.web3forms.com/submit",
-        {
-          method: "POST",
-          body: formData
-        }
-      );
-
-      const result = await response.json();
-
-      if (!response.ok || !result.success) {
-        throw new Error(
-          result.message || "Ошибка отправки заявки"
-        );
-      }
-
-      message.className = "form-message success";
-
-      message.textContent =
-        "✓ Заявка успешно отправлена! Сейчас откроется Telegram с деталями визита. Подтверди отправку сообщения.";
-
-      submit.textContent = "✓ Заявка отправлена";
-
-      const telegramUrl =
-        "https://t.me/share/url?url=" +
-        encodeURIComponent("https://t.me/") +
-        "&text=" +
-        encodeURIComponent(bookingMessage(data));
-
-      window.open(
-        telegramUrl,
-        "_blank",
-        "noopener,noreferrer"
-      );
-
-    } catch (error) {
-      message.className = "form-message error";
-
-      message.textContent =
-        "Не удалось отправить заявку. " +
-        (error.message || "Попробуй ещё раз или свяжись с нами напрямую.");
-
-      submit.disabled = false;
-      submit.textContent = "Повторить отправку ↗";
-    }
-  });
-
-  // GSAP ANIMATIONS
-
-  function initializeAnimations() {
-    const heroImage = $("#heroImage");
-    const heroImg = $("img", heroImage);
-
-    const revealHero = () => {
-      if (hasGSAP && !reducedMotion) {
-        gsap.to(heroImage, {
-          clipPath: "inset(0 0 0 0)",
-          scale: 1,
-          duration: 1.7,
-          ease: "power4.out"
-        });
-      } else {
-        heroImage.style.clipPath = "inset(0 0 0 0)";
-        heroImage.style.transform = "scale(1)";
-      }
-    };
-
-    if (heroImg.complete && heroImg.naturalWidth > 0) {
-      revealHero();
-    } else {
-      heroImg.addEventListener("load", revealHero, { once: true });
-      heroImg.addEventListener("error", revealHero, { once: true });
-    }
-
-    if (!hasGSAP || reducedMotion) {
-      return;
-    }
-
-    // HERO INTRO
-
-    gsap.from(".hero-content > *", {
-      y: 30,
-      duration: 1,
-      stagger: 0.12,
-      ease: "power3.out",
-      clearProps: "transform"
-    });
-
-    gsap.from(".floating-card", {
-      y: 25,
-      duration: 1.1,
-      delay: .7,
-      ease: "power3.out"
-    });
-
-    // HERO PARALLAX
-
-    gsap.to(heroImage, {
-      yPercent: 6,
-      ease: "none",
-      scrollTrigger: {
-        trigger: ".hero",
-        start: "top top",
-        end: "bottom top",
-        scrub: 0.5,
-        invalidateOnRefresh: true
-      }
-    });
-
-    // SECTION REVEALS
-    // No initial opacity: 0 is applied.
-
-    const revealElements = gsap.utils.toArray(
-      ".section-heading, .section-description, .service-row, .barber-card, .booking-panel, .booking-summary, .atmosphere-image"
-    );
-
-    revealElements.forEach(element => {
-      gsap.fromTo(
-        element,
-        {
-          y: 28
-        },
-        {
-          y: 0,
-          duration: 0.7,
-          ease: "power3.out",
-          clearProps: "transform",
-          scrollTrigger: {
-            trigger: element,
-            start: "top 88%",
-            once: true
+      const $ = (selector, root = document) => root.querySelector(selector);
+      const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+
+      /* -------------------------------------------------------
+         HERO: 3D MOUSE TILT + LERP + SCROLL PARALLAX
+      ------------------------------------------------------- */
+
+      const heroVisual = $("#heroVisual");
+      const heroTilt = $("#heroTilt");
+
+      if (heroVisual && heroTilt && !reduceMotion) {
+        let targetX = 0;
+        let targetY = 0;
+        let currentX = 0;
+        let currentY = 0;
+        let tiltFrame = null;
+        let pointerInside = false;
+
+        const lerp = (start, end, amount) => start + (end - start) * amount;
+
+        function animateTilt() {
+          currentX = lerp(currentX, targetX, 0.075);
+          currentY = lerp(currentY, targetY, 0.075);
+
+          heroTilt.style.transform =
+            `rotateX(${currentX}deg) rotateY(${currentY}deg)`;
+
+          if (
+            Math.abs(targetX - currentX) > 0.01 ||
+            Math.abs(targetY - currentY) > 0.01 ||
+            pointerInside
+          ) {
+            tiltFrame = requestAnimationFrame(animateTilt);
+          } else {
+            tiltFrame = null;
           }
         }
-      );
-    });
 
-    // BARBER CASCADE
+        heroVisual.addEventListener("pointermove", (event) => {
+          if (event.pointerType === "touch") return;
 
-    gsap.fromTo(
-      ".barber-card",
-      {
-        y: 28
-      },
-      {
-        y: 0,
-        duration: .8,
-        stagger: .12,
-        ease: "power3.out",
-        clearProps: "transform",
-        scrollTrigger: {
-          trigger: ".barbers-grid",
-          start: "top 85%",
-          once: true
+          const rect = heroVisual.getBoundingClientRect();
+          const px = (event.clientX - rect.left) / rect.width;
+          const py = (event.clientY - rect.top) / rect.height;
+
+          targetY = (px - 0.5) * 13;
+          targetX = (0.5 - py) * 10;
+
+          if (!tiltFrame) {
+            tiltFrame = requestAnimationFrame(animateTilt);
+          }
+        });
+
+        heroVisual.addEventListener("pointerenter", () => {
+          pointerInside = true;
+          if (!tiltFrame) tiltFrame = requestAnimationFrame(animateTilt);
+        });
+
+        heroVisual.addEventListener("pointerleave", () => {
+          pointerInside = false;
+          targetX = 0;
+          targetY = 0;
+          if (!tiltFrame) tiltFrame = requestAnimationFrame(animateTilt);
+        });
+
+        if (hasGSAP && typeof ScrollTrigger !== "undefined") {
+          gsap.fromTo(
+            "#heroPhoto",
+            { yPercent: -6 },
+            {
+              yPercent: 6,
+              ease: "none",
+              scrollTrigger: {
+                trigger: ".hero-visual",
+                start: "top bottom",
+                end: "bottom top",
+                scrub: 0.4
+              }
+            }
+          );
         }
       }
-    );
 
-    // METRICS
+      /* -------------------------------------------------------
+         HERO ENTRANCE
+      ------------------------------------------------------- */
 
-    gsap.from(".metric-number", {
-      y: 20,
-      duration: .8,
-      stagger: .13,
-      ease: "power3.out",
-      clearProps: "transform",
-      scrollTrigger: {
-        trigger: ".hero-metrics",
-        start: "top 90%",
-        once: true
+      if (hasGSAP && !reduceMotion) {
+        const heroTimeline = gsap.timeline({
+          defaults: { ease: "power3.out" }
+        });
+
+        heroTimeline
+          .from(".hero-copy .eyebrow", {
+            y: 15,
+            duration: .6
+          })
+          .from(".hero h1", {
+            y: 30,
+            duration: .85
+          }, "-=.35")
+          .from(".hero-description", {
+            y: 20,
+            duration: .65
+          }, "-=.5")
+          .from(".hero-actions .btn", {
+            y: 15,
+            stagger: .1,
+            duration: .6
+          }, "-=.4")
+          .from(".hero-photo-wrap", {
+            clipPath: "inset(0 0 100% 0)",
+            scale: 1.06,
+            duration: 1.1,
+            ease: "power4.out"
+          }, "-=.9")
+          .from(".floating-card", {
+            y: 20,
+            duration: .7
+          }, "-=.4");
       }
-    });
 
-    // ATMOSPHERE IMAGE REVEAL
+      /* -------------------------------------------------------
+         MAGNETIC BUTTONS
+      ------------------------------------------------------- */
 
-    gsap.fromTo(
-      ".atmosphere-image",
-      {
-        y: 28
-      },
-      {
-        y: 0,
-        duration: .8,
-        stagger: .12,
-        ease: "power3.out",
-        clearProps: "transform",
-        scrollTrigger: {
-          trigger: ".atmosphere-grid",
-          start: "top 85%",
-          once: true
+      if (!reduceMotion && window.matchMedia("(pointer:fine)").matches) {
+        $$(".magnetic").forEach((button) => {
+          let rect = null;
+
+          button.addEventListener("pointerenter", () => {
+            rect = button.getBoundingClientRect();
+          });
+
+          button.addEventListener("pointermove", (event) => {
+            rect = button.getBoundingClientRect();
+
+            const x = event.clientX - rect.left - rect.width / 2;
+            const y = event.clientY - rect.top - rect.height / 2;
+
+            const moveX = x * 0.17;
+            const moveY = y * 0.17;
+
+            if (hasGSAP) {
+              gsap.to(button, {
+                x: moveX,
+                y: moveY,
+                duration: .35,
+                ease: "power3.out",
+                overwrite: true
+              });
+            } else {
+              button.style.transform = `translate(${moveX}px, ${moveY}px)`;
+            }
+          });
+
+          button.addEventListener("pointerleave", () => {
+            if (hasGSAP) {
+              gsap.to(button, {
+                x: 0,
+                y: 0,
+                duration: .65,
+                ease: "elastic.out(1, .45)",
+                overwrite: true
+              });
+            } else {
+              button.style.transform = "";
+            }
+          });
+        });
+      }
+
+      /* -------------------------------------------------------
+         SERVICE FILTER WITH CASCADE ANIMATION
+      ------------------------------------------------------- */
+
+      const filterButtons = $$(".filter-btn");
+      const serviceRows = $$(".service-row");
+
+      function animateVisibleServices(rows) {
+        if (!hasGSAP || reduceMotion || rows.length === 0) return;
+
+        gsap.fromTo(
+          rows,
+          {
+            y: 16,
+            scale: .98
+          },
+          {
+            y: 0,
+            scale: 1,
+            duration: .42,
+            stagger: .05,
+            ease: "power3.out",
+            clearProps: "transform"
+          }
+        );
+      }
+
+      filterButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          const filter = button.dataset.filter;
+
+          filterButtons.forEach((item) => item.classList.remove("active"));
+          button.classList.add("active");
+
+          const visibleRows = [];
+
+          serviceRows.forEach((row) => {
+            const shouldShow =
+              filter === "all" || row.dataset.category === filter;
+
+            if (shouldShow) {
+              row.style.display = "grid";
+              visibleRows.push(row);
+            } else {
+              row.style.display = "none";
+            }
+          });
+
+          animateVisibleServices(visibleRows);
+        });
+      });
+
+      /* -------------------------------------------------------
+         SERVICE HOVER PREVIEW: CURSOR FOLLOW WITH LERP
+      ------------------------------------------------------- */
+
+      const preview = $("#servicePreview");
+      const previewImage = $("#previewImage");
+      const previewLabel = $("#previewLabel");
+
+      if (preview && !reduceMotion && window.matchMedia("(pointer:fine)").matches) {
+        let mouseX = -300;
+        let mouseY = -300;
+        let currentMouseX = mouseX;
+        let currentMouseY = mouseY;
+        let previewFrame = null;
+
+        const previewLerp = (a, b, t) => a + (b - a) * t;
+
+        function updatePreviewPosition() {
+          currentMouseX = previewLerp(currentMouseX, mouseX, .16);
+          currentMouseY = previewLerp(currentMouseY, mouseY, .16);
+
+          preview.style.transform =
+            `translate3d(${currentMouseX + 24}px, ${currentMouseY + 24}px, 0)`;
+
+          if (
+            Math.abs(mouseX - currentMouseX) > .1 ||
+            Math.abs(mouseY - currentMouseY) > .1
+          ) {
+            previewFrame = requestAnimationFrame(updatePreviewPosition);
+          } else {
+            previewFrame = null;
+          }
         }
+
+        document.addEventListener("pointermove", (event) => {
+          mouseX = event.clientX;
+          mouseY = event.clientY;
+
+          if (!previewFrame) {
+            previewFrame = requestAnimationFrame(updatePreviewPosition);
+          }
+        });
+
+        serviceRows.forEach((row) => {
+          row.addEventListener("pointerenter", () => {
+            const imageUrl = row.dataset.preview;
+            const title = $("h3", row)?.textContent || "BLADE SERVICE";
+
+            if (!imageUrl) return;
+
+            previewImage.src = imageUrl;
+            previewLabel.textContent = title;
+            preview.classList.add("visible");
+
+            if (hasGSAP) {
+              gsap.to(preview, {
+                clipPath: "inset(0% 0% 0% 0% round 9px)",
+                duration: .38,
+                ease: "power3.out"
+              });
+            } else {
+              preview.style.clipPath = "inset(0% 0% 0% 0% round 9px)";
+            }
+          });
+
+          row.addEventListener("pointerleave", () => {
+            preview.classList.remove("visible");
+
+            if (hasGSAP) {
+              gsap.to(preview, {
+                clipPath: "inset(50% 50% 50% 50% round 9px)",
+                duration: .28,
+                ease: "power2.in"
+              });
+            } else {
+              preview.style.clipPath = "inset(50% 50% 50% 50% round 9px)";
+            }
+          });
+        });
       }
-    );
 
-    // RECALCULATE SCROLL POSITIONS AFTER IMAGE LOADS
+      /* -------------------------------------------------------
+         SCROLL REVEALS
+         No opacity: 0 initial state.
+      ------------------------------------------------------- */
 
-    window.addEventListener("load", () => {
-      ScrollTrigger.refresh();
-    }, { once: true });
-  }
+      if (hasGSAP && typeof ScrollTrigger !== "undefined" && !reduceMotion) {
+        const revealElements = $$(".section-heading, .service-row, .barber-card, .booking-panel, .atmosphere-card");
 
-  // INITIALIZATION
+        revealElements.forEach((element) => {
+          gsap.fromTo(
+            element,
+            { y: 28 },
+            {
+              y: 0,
+              duration: .7,
+              ease: "power3.out",
+              clearProps: "transform",
+              scrollTrigger: {
+                trigger: element,
+                start: "top 88%",
+                once: true
+              }
+            }
+          );
+        });
+      }
 
-  renderBooking();
-  updateServiceButtons();
-  updateScroll();
+      /* -------------------------------------------------------
+         BOOKING CALCULATOR
+      ------------------------------------------------------- */
 
-  if (document.readyState === "loading") {
-    document.addEventListener(
-      "DOMContentLoaded",
-      initializeAnimations,
-      { once: true }
-    );
-  } else {
-    initializeAnimations();
-  }
+      const serviceChecks = $$(".service-check");
+      const firstVisit = $("#firstVisit");
 
-})();
-</script>
+      const summaryCount = $("#summaryCount");
+      const summaryDuration = $("#summaryDuration");
+      const summaryDiscount = $("#summaryDiscount");
+      const summaryPrice = $("#summaryPrice");
+
+      const counterValues = {
+        price: { value: 0, tween: null },
+        duration: { value: 0, tween: null },
+        count: { value: 0, tween: null },
+        discount: { value: 0, tween: null }
+      };
+
+      const formatNumber = (value) => Math.round(value).toLocaleString("ru-RU");
+
+      function animateCounter(key, target, element, suffix = "") {
+        const counter = counterValues[key];
+
+        if (counter.tween) {
+          counter.tween.kill();
+          counter.tween = null;
+        }
+
+        if (reduceMotion || !hasGSAP) {
+          counter.value = target;
+          element.textContent = formatNumber(target) + suffix;
+          return;
+        }
+
+        counter.tween = gsap.to(counter, {
+          value: target,
+          duration: .5,
+          ease: "power2.out",
+          overwrite: true,
+          onUpdate: () => {
+            element.textContent = formatNumber(counter.value) + suffix;
+          }
+        });
+      }
+
+      function getBookingTotals() {
+        let price = 0;
+        let duration = 0;
+        let count = 0;
+
+        serviceChecks.forEach((checkbox) => {
+          if (!checkbox.checked) return;
+
+          price += Number(checkbox.dataset.price || 0);
+          duration += Number(checkbox.dataset.duration || 0);
+          count += 1;
+        });
+
+        const discount = firstVisit.checked ? Math.round(price * .2) : 0;
+        const total = price - discount;
+
+        return {
+          price: total,
+          duration,
+          count,
+          discount
+        };
+      }
+
+      function updateBookingSummary() {
+        const totals = getBookingTotals();
+
+        animateCounter("price", totals.price, summaryPrice);
+        animateCounter("duration", totals.duration, summaryDuration, " MIN");
+        animateCounter("count", totals.count, summaryCount);
+        animateCounter("discount", totals.discount, summaryDiscount, " ₽");
+      }
+
+      serviceChecks.forEach((checkbox) => {
+        checkbox.addEventListener("change", updateBookingSummary);
+      });
+
+      firstVisit.addEventListener("change", updateBookingSummary);
+
+      /* -------------------------------------------------------
+         ADD SERVICE FROM PRICE LIST TO BOOKING
+      ------------------------------------------------------- */
+
+      $$("[data-add-service]").forEach((button) => {
+        button.addEventListener("click", () => {
+          const serviceId = button.dataset.addService;
+          const checkbox = $(`.service-check[data-id="${serviceId}"]`);
+
+          if (!checkbox) return;
+
+          checkbox.checked = true;
+          checkbox.dispatchEvent(new Event("change", { bubbles: true }));
+
+          const originalText = button.textContent;
+          button.textContent = "✓";
+
+          if (hasGSAP && !reduceMotion) {
+            gsap.fromTo(
+              button,
+              { scale: .75 },
+              { scale: 1, duration: .45, ease: "back.out(2)" }
+            );
+          }
+
+          setTimeout(() => {
+            button.textContent = originalText;
+          }, 900);
+
+          $("#booking").scrollIntoView({
+            behavior: reduceMotion ? "auto" : "smooth",
+            block: "start"
+          });
+        });
+      });
+
+      /* -------------------------------------------------------
+         BARBER SELECT
+      ------------------------------------------------------- */
+
+      const barberSelect = $("#barber");
+
+      $$(".barber-select").forEach((button) => {
+        button.addEventListener("click", () => {
+          barberSelect.value = button.dataset.barber;
+
+          $("#booking").scrollIntoView({
+            behavior: reduceMotion ? "auto" : "smooth",
+            block: "start"
+          });
+
+          if (hasGSAP && !reduceMotion) {
+            gsap.fromTo(
+              barberSelect,
+              { borderColor: "#d97706", boxShadow: "0 0 0 4px rgba(217,119,6,.16)" },
+              {
+                borderColor: "rgba(255,255,255,.09)",
+                boxShadow: "0 0 0 0 rgba(217,119,6,0)",
+                duration: 1,
+                ease: "power2.out"
+              }
+            );
+          }
+        });
+      });
+
+      /* -------------------------------------------------------
+         DATE AND TIME SLOT
+      ------------------------------------------------------- */
+
+      const dateInput = $("#visitDate");
+      const today = new Date();
+      const localToday = [
+        today.getFullYear(),
+        String(today.getMonth() + 1).padStart(2, "0"),
+        String(today.getDate()).padStart(2, "0")
+      ].join("-");
+
+      dateInput.min = localToday;
+      dateInput.value = localToday;
+
+      const selectedSlot = $("#selectedSlot");
+      const slotButtons = $$(".slot-btn");
+
+      slotButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          slotButtons.forEach((slot) => slot.classList.remove("active"));
+          button.classList.add("active");
+          selectedSlot.value = button.dataset.slot;
+
+          if (hasGSAP && !reduceMotion) {
+            gsap.fromTo(
+              button,
+              { scale: .92 },
+              { scale: 1, duration: .35, ease: "back.out(2)" }
+            );
+          }
+        });
+      });
+
+      /* -------------------------------------------------------
+         PHONE INPUT: SIMPLE FORMATTING
+      ------------------------------------------------------- */
+
+      const phoneInput = $("#clientPhone");
+
+      phoneInput.addEventListener("input", () => {
+        let digits = phoneInput.value.replace(/\D/g, "");
+
+        if (digits.startsWith("8")) digits = "7" + digits.slice(1);
+        if (digits.startsWith("7")) digits = digits.slice(1);
+
+        digits = digits.slice(0, 10);
+
+        let formatted = "+7";
+
+        if (digits.length > 0) formatted += " (" + digits.slice(0, 3);
+        if (digits.length >= 3) formatted += ")";
+        if (digits.length > 3) formatted += " " + digits.slice(3, 6);
+        if (digits.length > 6) formatted += "-" + digits.slice(6, 8);
+        if (digits.length > 8) formatted += "-" + digits.slice(8, 10);
+
+        phoneInput.value = formatted;
+      });
+
+      /* -------------------------------------------------------
+         BOOKING SUBMISSION
+         Sends form data to Web3Forms endpoint.
+      ------------------------------------------------------- */
+
+      const bookingForm = $("#bookingForm");
+      const formMessage = $("#formMessage");
+      const submitButton = $("#submitBooking");
+
+      bookingForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        const totals = getBookingTotals();
+
+        if (totals.count === 0) {
+          formMessage.textContent = "Выбери хотя бы одну услугу.";
+          return;
+        }
+
+        if (!barberSelect.value) {
+          formMessage.textContent = "Пожалуйста, выбери мастера.";
+          barberSelect.focus();
+          return;
+        }
+
+        if (!dateInput.value) {
+          formMessage.textContent = "Выбери дату визита.";
+          dateInput.focus();
+          return;
+        }
+
+        if (!selectedSlot.value) {
+          formMessage.textContent = "Выбери удобное время.";
+          return;
+        }
+
+        if (!bookingForm.reportValidity()) return;
+
+        const originalButtonText = submitButton.innerHTML;
+
+        submitButton.disabled = true;
+        submitButton.innerHTML = "ОТПРАВЛЯЕМ ЗАЯВКУ...";
+
+        formMessage.textContent = "";
+
+        const payload = new FormData(bookingForm);
+
+        payload.append("total_price", totals.price + " ₽");
+        payload.append("total_duration", totals.duration + " минут");
+        payload.append("selected_services_count", String(totals.count));
+        payload.append("discount_amount", totals.discount + " ₽");
+
+        try {
+          const response = await fetch("https://api.web3forms.com/submit", {
+            method: "POST",
+            body: payload
+          });
+
+          const result = await response.json();
+
+          if (response.ok && result.success) {
+            formMessage.textContent =
+              "Заявка отправлена! Мы свяжемся с тобой для подтверждения записи.";
+
+            bookingForm.reset();
+            dateInput.value = localToday;
+            selectedSlot.value = "";
+
+            slotButtons.forEach((slot) => slot.classList.remove("active"));
+
+            updateBookingSummary();
+          } else {
+            throw new Error(result.message || "Не удалось отправить заявку.");
+          }
+
+        } catch (error) {
+          formMessage.textContent =
+            "Не удалось отправить заявку. Попробуй ещё раз или свяжись с нами по телефону.";
+
+          console.error("Web3Forms error:", error);
+
+        } finally {
+          submitButton.disabled = false;
+          submitButton.innerHTML = originalButtonText;
+        }
+      });
+
+      /* -------------------------------------------------------
+         INITIAL STATE
+      ------------------------------------------------------- */
+
+      updateBookingSummary();
+
+    })();
+  </script>
 
 </body>
 </html>
